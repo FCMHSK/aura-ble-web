@@ -191,6 +191,7 @@ export const I18N = {
     errConnect: '连接蓝牙失败，请确认使用 Bluefy 或 Chrome。',
 
     // Legal disclaimer
+    healthNotice: '本公司提示：吸烟有害健康，请勿在禁烟场所吸烟',
     disclaimerRow: '关于与免责声明',
     disclaimerTitle: '免责声明与法律说明',
     disclaimerDone: '完成',
@@ -409,6 +410,7 @@ export const I18N = {
     errConnect: 'Bluetooth connection failed. Please use Bluefy or Chrome.',
 
     // Legal disclaimer
+    healthNotice: 'Health Notice: Smoking is harmful to your health.',
     disclaimerRow: 'About & Disclaimer',
     disclaimerTitle: 'Disclaimer & Legal Notice',
     disclaimerDone: 'Done',
@@ -627,6 +629,7 @@ export const I18N = {
     errConnect: 'Bluetooth接続に失敗しました。Bluefy または Chrome をご利用ください。',
 
     // Legal disclaimer
+    healthNotice: '健康に関する注意：喫煙は健康に悪影響を及ぼします。',
     disclaimerRow: '免責事項・法的表記',
     disclaimerTitle: '免責事項・法的表記',
     disclaimerDone: '完了',
