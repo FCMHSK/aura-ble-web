@@ -22,6 +22,7 @@
         </span>
       </div>
       <div class="nav-right">
+        <button class="lang-pill-btn" id="btn-nav-lang" type="button" aria-label="切换语言">中</button>
         <button class="icon-pill-btn" id="btn-open-guide" type="button" aria-label="连接教学">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9.5"/>
@@ -267,11 +268,21 @@
 
       <!-- Appearance Theme -->
       <article class="apple-card settings-group">
-        <div class="settings-row-title">界面外观</div>
+        <div class="settings-row-title" id="settings-theme-title">界面外观</div>
         <div class="segmented-control" id="theme-segment">
           <button type="button" class="seg-btn is-active" data-theme-val="auto">跟随系统</button>
           <button type="button" class="seg-btn" data-theme-val="light">浅色</button>
           <button type="button" class="seg-btn" data-theme-val="dark">深色</button>
+        </div>
+      </article>
+
+      <!-- Language Switcher (ZH / EN / JA) -->
+      <article class="apple-card settings-group">
+        <div class="settings-row-title" id="settings-lang-title">语言 / Language / 言語</div>
+        <div class="segmented-control" id="lang-segment">
+          <button type="button" class="seg-btn is-active" data-lang-val="zh">中文</button>
+          <button type="button" class="seg-btn" data-lang-val="en">English</button>
+          <button type="button" class="seg-btn" data-lang-val="ja">日本語</button>
         </div>
       </article>
 
