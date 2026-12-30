@@ -463,27 +463,27 @@ button {
 /* ==================== HD Photorealistic Ploom AURA Stage & Animations ==================== */
 .device-stage {
   position: relative;
-  height: 288px;
+  height: 296px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: 4px;
-  margin: 4px 0 0;
+  padding-bottom: 16px;
+  margin: 4px 0 6px;
   user-select: none;
 }
 
 .hd-aura-rig {
   position: relative;
   z-index: 3;
-  height: 304px;
+  height: 296px;
   aspect-ratio: 560 / 1753;
-  margin-bottom: -10px;
-  transition: transform 0.5s var(--ease-spring);
+  margin-bottom: -6px;
+  transition: transform 0.5s var(--ease-spring), margin-bottom 0.35s var(--ease-spring);
 }
 
 .device-stage[data-phase="charging"] .hd-aura-rig {
-  margin-bottom: -16px;
+  margin-bottom: 10px;
 }
 
 .device-stage[data-phase="preheat"] .hd-aura-rig,
