@@ -118,6 +118,7 @@ const uiState = {
   heatTimer: null,
   heatElapsedSec: 0,
   heatTargetTemp: 295,
+  simSeqTimers: [],
   toastTimer: null,
   selectedChartDate: null,
 };
@@ -694,23 +695,91 @@ function renderCustomCurveCanvas() {
   ctx.fillText(`${totalSeconds}s`, w - pad.right - 26, h - 5);
 }
 
-/* ==================== Demo Simulator ==================== */
-function setDemoPhase(nextPhase) {
-  const prevPhase = uiState.demoSim.phase;
-  uiState.demoSim.phase = nextPhase;
+/* ==================== Demo Simulator (Choreographed Multi-Step Transitions) ==================== */
+function clearSimSequence() {
+  uiState.simSeqTimers.forEach((id) => clearTimeout(id));
+  uiState.simSeqTimers = [];
+}
 
+function setDemoButtonActive(phaseKey) {
   document.querySelectorAll('#demo-state-segment .seg-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.sim === nextPhase);
+    btn.classList.toggle('is-active', btn.dataset.sim === phaseKey);
   });
+}
+
+function setDemoPhase(nextPhase) {
+  clearSimSequence();
+  const prevPhase = uiState.demoSim.phase;
+  setDemoButtonActive(nextPhase);
+
+  // Ensure smooth choreographed animation into "heating" from ANY of the other 4 states
+  if (nextPhase === 'heating' && prevPhase !== 'heating') {
+    if (prevPhase === 'stick') {
+      // Stick already seated -> cleanly slide device right & reveal left heating ring
+      $('hd-aura-rig')?.classList.remove('is-seating');
+      uiState.demoSim.phase = 'heating';
+      startHeatingSimulation();
+      renderAll();
+      return;
+    }
+
+    if (prevPhase === 'open') {
+      // Beat 1: Insert stick with ripple FX -> Beat 2: Slide right & ignite heating ring
+      uiState.demoSim.phase = 'stick';
+      renderAll();
+      triggerStickInsertionFX();
+      uiState.simSeqTimers.push(
+        setTimeout(() => {
+          $('hd-aura-rig')?.classList.remove('is-seating');
+          uiState.demoSim.phase = 'heating';
+          startHeatingSimulation();
+          renderAll();
+        }, 480)
+      );
+      return;
+    }
+
+    // From 'idle' or 'charging': Beat 1 Open lid -> Beat 2 Insert stick -> Beat 3 Slide right & heat
+    uiState.demoSim.phase = 'open';
+    renderAll();
+    uiState.simSeqTimers.push(
+      setTimeout(() => {
+        uiState.demoSim.phase = 'stick';
+        renderAll();
+        triggerStickInsertionFX();
+      }, 220)
+    );
+    uiState.simSeqTimers.push(
+      setTimeout(() => {
+        $('hd-aura-rig')?.classList.remove('is-seating');
+        uiState.demoSim.phase = 'heating';
+        startHeatingSimulation();
+        renderAll();
+      }, 720)
+    );
+    return;
+  }
+
+  // Smoothly open lid first if jumping directly from idle/charging to stick
+  if (nextPhase === 'stick' && (prevPhase === 'idle' || prevPhase === 'charging')) {
+    uiState.demoSim.phase = 'open';
+    renderAll();
+    uiState.simSeqTimers.push(
+      setTimeout(() => {
+        uiState.demoSim.phase = 'stick';
+        renderAll();
+        triggerStickInsertionFX();
+        showToast('检测到烟弹插入 · 准备加热');
+      }, 200)
+    );
+    return;
+  }
+
+  uiState.demoSim.phase = nextPhase;
 
   if (nextPhase === 'stick' && prevPhase !== 'stick') {
     triggerStickInsertionFX();
     showToast('检测到烟弹插入 · 准备加热');
-  } else if (nextPhase === 'heating') {
-    if (prevPhase !== 'stick' && prevPhase !== 'heating') {
-      triggerStickInsertionFX();
-    }
-    startHeatingSimulation();
   } else if (nextPhase === 'open') {
     showToast('盒盖已滑开');
   } else if (nextPhase === 'charging') {
