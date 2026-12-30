@@ -74,6 +74,7 @@ const MODE_ICONS = {
   delicate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6.8c-4.5-.5-9.2 1.8-12.1 5.6-1.5 2-2.6 4.4-3.1 6.6 2.2-.5 4.6-1.6 6.6-3.1 3.8-2.9 6.1-7.6 5.6-12.1Z"/><path d="M5 19l7-7"/></svg>`,
   intense: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c.5 3.6 5.2 5.4 5.2 10.2a5.2 5.2 0 1 1-10.4 0c0-2.1 1-4.1 2.2-5.4.1 1.6 1 2.5 2 2.8-.4-2.4.1-5.1 1-7.6Z"/></svg>`,
   battery: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13h6.5L10 22l9.5-11H13l0-9Z"/></svg>`,
+  custom: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="11" cy="17" r="2" fill="currentColor"/></svg>`,
 };
 
 const ONBOARDING_STEPS = [
@@ -488,20 +489,37 @@ function renderAll() {
   $('info-firmware').textContent = snap.firmware;
 }
 
-/* ==================== 4 Heating Modes Rendering ==================== */
+/* ==================== 5 Heating Modes Rendering (4 presets + Custom Curve) ==================== */
+function openCustomCurveSheet() {
+  $('custom-sheet-overlay').classList.remove('is-hidden');
+  requestAnimationFrame(renderCustomCurveCanvas);
+}
+
 function renderModeTiles() {
   const grid = $('mode-grid');
-  grid.innerHTML = FOUR_MODES.map(
-    (m) => `
+  const allOptions = [
+    ...FOUR_MODES,
+    { id: 'custom', name: '自定义', accent: 'purple' },
+  ];
+  grid.innerHTML = allOptions
+    .map(
+      (m) => `
       <button type="button" class="mode-tile" data-mode-id="${m.id}" data-accent="${m.accent}" role="radio" aria-checked="false">
         <span class="mode-icon">${MODE_ICONS[m.id]}</span>
         <span class="mode-name">${m.name}</span>
       </button>
     `
-  ).join('');
+    )
+    .join('');
 
   grid.querySelectorAll('.mode-tile').forEach((tile) => {
-    tile.addEventListener('click', () => handleSelectMode(tile.dataset.modeId));
+    tile.addEventListener('click', () => {
+      if (tile.dataset.modeId === 'custom') {
+        openCustomCurveSheet();
+      } else {
+        handleSelectMode(tile.dataset.modeId);
+      }
+    });
   });
 }
 
@@ -822,10 +840,6 @@ function wireEvents() {
   });
 
   // Custom Heating Curve Sheet
-  $('btn-open-custom').addEventListener('click', () => {
-    $('custom-sheet-overlay').classList.remove('is-hidden');
-    requestAnimationFrame(renderCustomCurveCanvas);
-  });
   $('btn-close-custom').addEventListener('click', () => {
     $('custom-sheet-overlay').classList.add('is-hidden');
   });
