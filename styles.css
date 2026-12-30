@@ -213,6 +213,26 @@ button {
   animation: pulseDot 1s ease-in-out infinite;
 }
 
+.lang-pill-btn {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tertiary);
+  color: var(--label-primary);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s var(--ease-spring), opacity 0.18s;
+}
+
+.lang-pill-btn:active {
+  transform: scale(0.94);
+  opacity: 0.85;
+}
+
 .icon-pill-btn {
   width: 34px;
   height: 34px;
