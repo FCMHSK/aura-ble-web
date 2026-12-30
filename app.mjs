@@ -171,6 +171,8 @@ function applyStaticTranslations() {
   if (writeMeta) writeMeta.textContent = s.writingProfile;
   const usageTitle = document.querySelector('.usage-card .card-title');
   if (usageTitle) usageTitle.textContent = s.usageTitle;
+  const healthNote = $('health-footnote');
+  if (healthNote) healthNote.textContent = s.healthNotice;
 
   // Stats
   const statsH1 = document.querySelector('#view-stats .large-title');
