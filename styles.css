@@ -611,27 +611,44 @@ button {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  opacity: 0;
   filter: var(--shell-filter) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.1));
-  transition: opacity 0.36s var(--ease-spring), filter 0.35s ease;
+  transition: filter 0.35s ease;
 }
 
-.device-stage[data-phase="idle"] .pose-closed,
-.device-stage[data-phase="alert"] .pose-closed {
+/* Base layer: Closed body is ALWAYS 100% opaque so the metallic shell never ghosts/dims */
+.pose-closed {
+  z-index: 1;
   opacity: 1;
 }
 
-.device-stage[data-phase="open"] .pose-open,
-.device-stage[data-phase="stick"] .pose-open,
-.device-stage[data-phase="preheat"] .pose-open,
-.device-stage[data-phase="heating"] .pose-open {
+/* Top Slider Lid Open layer: pixel-aligned crown wipe matches physical front-left slider motion */
+.pose-open {
+  z-index: 2;
   opacity: 1;
+  filter: var(--shell-filter); /* avoid stacking a second drop-shadow */
+  clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+  -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+  transition: clip-path 0.38s var(--ease-spring), -webkit-clip-path 0.38s var(--ease-spring), filter 0.35s ease;
+}
+
+.device-stage[data-lid="open"] .pose-open {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 21%, 0% 21%);
+  -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 21%, 0% 21%);
+}
+
+/* Charging layer: smoothly cross-fades & lifts the USB-C plug into place over the closed body */
+.pose-charging {
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(10px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 80%, #000 84%, #000 89%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 80%, #000 84%, #000 89%, transparent 100%);
+  transition: opacity 0.34s var(--ease-spring), transform 0.42s var(--ease-spring), filter 0.35s ease;
 }
 
 .device-stage[data-phase="charging"] .pose-charging {
   opacity: 1;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  transform: translateY(0);
 }
 
 /* HD Photorealistic Tobacco Stick Slot — exact real-world 7.2mm diameter & ~22mm exposed height */
