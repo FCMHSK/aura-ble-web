@@ -150,7 +150,7 @@ button {
 }
 
 .nav-inner {
-  max-width: 680px;
+  max-width: 520px;
   margin: 0 auto;
   height: 52px;
   padding: 0 18px;
@@ -255,7 +255,7 @@ button {
 
 /* ==================== Main Container & Typography ==================== */
 .app-main {
-  max-width: 680px;
+  max-width: 520px;
   margin: 0 auto;
   padding: 14px 16px calc(92px + env(safe-area-inset-bottom));
 }
@@ -463,22 +463,27 @@ button {
 /* ==================== HD Photorealistic Ploom AURA Stage & Animations ==================== */
 .device-stage {
   position: relative;
-  height: 328px;
+  height: 288px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: 12px;
-  margin: 8px 0 8px;
+  padding-bottom: 4px;
+  margin: 4px 0 0;
   user-select: none;
 }
 
 .hd-aura-rig {
   position: relative;
   z-index: 3;
-  height: 288px;
+  height: 304px;
   aspect-ratio: 560 / 1753;
+  margin-bottom: -10px;
   transition: transform 0.5s var(--ease-spring);
+}
+
+.device-stage[data-phase="charging"] .hd-aura-rig {
+  margin-bottom: -16px;
 }
 
 .device-stage[data-phase="preheat"] .hd-aura-rig,
@@ -527,22 +532,25 @@ button {
 
 .device-stage[data-phase="charging"] .pose-charging {
   opacity: 1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
 }
 
 /* Soft Studio Floor Shadow */
 .hd-floor-shadow {
   position: relative;
   z-index: 2;
-  width: 82px;
-  height: 12px;
-  margin-top: -22px;
+  width: 78px;
+  height: 11px;
+  margin-top: -18px;
+  margin-bottom: 8px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 72%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 72%);
   transition: opacity 0.35s, transform 0.35s;
 }
 
 .device-stage[data-phase="charging"] .hd-floor-shadow {
-  opacity: 0.35;
+  opacity: 0;
 }
 
 /* Ambient Background Glow */
@@ -884,7 +892,12 @@ button {
   font-size: 13px;
   font-weight: 500;
   color: var(--label-secondary);
+  outline: none;
   transition: background 0.22s var(--ease-spring), color 0.22s, box-shadow 0.22s;
+}
+
+.seg-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--blue);
 }
 
 .seg-btn.is-active {
