@@ -445,48 +445,48 @@ button {
 .heat-ring-panel {
   position: absolute;
   z-index: 5;
-  left: calc(50% - 146px);
+  left: calc(50% - 158px);
   top: 50%;
-  width: 136px;
+  width: 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-54%) translateX(-16px) scale(0.86);
+  transform: translateY(-52%) translateX(-16px) scale(0.86);
   transition: opacity 0.45s var(--ease-spring), transform 0.6s var(--ease-spring);
 }
 
 .device-stage[data-phase="preheat"] .heat-ring-panel,
 .device-stage[data-phase="heating"] .heat-ring-panel {
   opacity: 1;
-  transform: translateY(-54%) translateX(0) scale(1);
+  transform: translateY(-52%) translateX(0) scale(1);
 }
 
 .heat-ring-box {
   position: relative;
-  width: 122px;
-  height: 122px;
+  width: 102px;
+  height: 102px;
 }
 
 .heat-ring-svg {
-  width: 122px;
-  height: 122px;
+  width: 102px;
+  height: 102px;
   transform: rotate(-90deg);
-  filter: drop-shadow(0 6px 16px rgba(255, 149, 0, 0.24));
+  filter: drop-shadow(0 4px 10px rgba(255, 149, 0, 0.16));
 }
 
 .heat-ring-track {
   fill: none;
   stroke: var(--bg-tertiary);
-  stroke-width: 9;
+  stroke-width: 9.5;
 }
 
 .heat-ring-fill {
   fill: none;
   stroke: url(#heatRingGrad);
-  stroke-width: 9;
+  stroke-width: 9.5;
   stroke-linecap: round;
   stroke-dasharray: 339.29;
   stroke-dashoffset: 339.29;
@@ -507,7 +507,7 @@ button {
   display: flex;
   align-items: baseline;
   gap: 1px;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--label-primary);
@@ -515,27 +515,27 @@ button {
 }
 
 .heat-ring-unit {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--orange);
 }
 
 .heat-ring-timer {
-  margin-top: 3px;
-  font-size: 12px;
+  margin-top: 2px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--orange);
 }
 
 .heat-ring-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--label-primary);
   text-align: center;
 }
 
 .heat-ring-pct {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--label-secondary);
   font-variant-numeric: tabular-nums;
@@ -571,17 +571,20 @@ button {
 /* Smoothly slide device to the right when heating to make room for the left heating ring */
 .device-stage[data-phase="preheat"] .hd-aura-rig,
 .device-stage[data-phase="heating"] .hd-aura-rig {
-  transform: translateX(68px);
+  transform: translateX(74px);
 }
 
 .device-stage[data-phase="preheat"] .hd-floor-shadow,
 .device-stage[data-phase="heating"] .hd-floor-shadow {
-  transform: translateX(68px);
+  transform: translateX(74px);
 }
 
 .device-stage[data-phase="preheat"] .ambient-glow,
 .device-stage[data-phase="heating"] .ambient-glow {
-  margin-left: -42px;
+  width: 172px;
+  height: 172px;
+  margin-left: -12px;
+  margin-top: -92px;
 }
 
 .hd-aura-rig.is-seating {
