@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <title>Ploom AURA</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Apple Frosted Navigation Bar -->
+  <header class="nav-bar" id="nav-bar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <span class="nav-brand">Ploom AURA</span>
+        <span class="conn-pill" id="nav-conn-pill" data-state="demo">
+          <span class="conn-dot"></span>
+          <span id="nav-conn-text">演示模式</span>
+        </span>
+      </div>
+      <div class="nav-right">
+        <button class="icon-pill-btn" id="btn-open-guide" type="button" aria-label="连接教学">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.8"/>
+            <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button class="connect-pill-btn" id="btn-nav-connect" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m7 7 10 10-5 5V2l5 5L7 17"/>
+          </svg>
+          <span id="btn-nav-connect-text">连接设备</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="app-main">
+    <!-- ==================== TAB 1: HOME (NO SHELL COLOR HERE) ==================== -->
+    <section class="tab-view is-active" id="view-home" data-tab="home">
+      <div class="page-header">
+        <h1 class="large-title">我的设备</h1>
+        <p class="page-subtitle" id="home-subtitle">Ploom AURA · 随时掌控加热体验</p>
+      </div>
+
+      <!-- Error / Info Banner (hidden by default) -->
+      <div class="apple-banner is-hidden" id="status-banner" role="alert">
+        <span class="banner-text" id="status-banner-text"></span>
+        <button class="banner-close" id="status-banner-close" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <!-- Hero Device Stage Card -->
+      <article class="apple-card hero-card" id="hero-card" data-phase="idle">
+        <div class="hero-top-row">
+          <div class="live-status-badge" id="hero-phase-badge">
+            <span class="status-led" id="hero-phase-led"></span>
+            <span id="hero-phase-label">合盖待机</span>
+          </div>
+          <div class="hero-temp-readout is-hidden" id="hero-temp-readout">
+            <span class="temp-num" id="hero-temp-num">280</span><span class="temp-unit">°C</span>
+            <span class="timer-chip" id="hero-timer-chip">04:30</span>
+          </div>
+        </div>
+
+        <!-- Animated Ploom AURA Interactive Visual Stage -->
+        <div class="device-stage" id="device-stage" data-phase="idle" data-lid="closed" data-stick="none">
+          <!-- Ambient glow layers -->
+          <div class="ambient-glow" aria-hidden="true"></div>
+          <div class="heat-waves" aria-hidden="true">
+            <span class="heat-wave w1"></span>
+            <span class="heat-wave w2"></span>
+            <span class="heat-wave w3"></span>
+          </div>
+          <!-- Stick insertion ripple & spark effect -->
+          <div class="insert-fx" id="insert-fx" aria-hidden="true">
+            <span class="insert-ring r1"></span>
+            <span class="insert-ring r2"></span>
+            <span class="insert-spark s1"></span>
+            <span class="insert-spark s2"></span>
+            <span class="insert-spark s3"></span>
+            <span class="insert-spark s4"></span>
+            <span class="insert-spark s5"></span>
+            <span class="insert-spark s6"></span>
+          </div>
+
+          <!-- Precision Ploom AURA 3/4 Sculpted Vector Model (exact tall slim proportions, angled crown slider, front spine LED) -->
+          <svg class="aura-svg" viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ploom AURA 真机实时动画">
+            <defs>
+              <!-- Main satin metallic right body gradient -->
+              <linearGradient id="auraBodyGrad" x1="94" y1="68" x2="162" y2="292" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--shell-light)" />
+                <stop offset="45%" stop-color="var(--shell-mid)" />
+                <stop offset="85%" stop-color="var(--shell-dark)" />
+                <stop offset="100%" stop-color="var(--shell-shadow)" />
+              </linearGradient>
+              <!-- Narrow glossy magnetic front spine gradient -->
+              <linearGradient id="auraFrontGrad" x1="62" y1="88" x2="104" y2="290" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--front-light)" />
+                <stop offset="32%" stop-color="var(--front-highlight)" />
+                <stop offset="72%" stop-color="var(--shell-mid)" />
+                <stop offset="100%" stop-color="var(--shell-dark)" />
+              </linearGradient>
+              <!-- Top sculpted crown rim gradient -->
+              <linearGradient id="auraCrownGrad" x1="66" y1="54" x2="156" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--front-highlight)" />
+                <stop offset="52%" stop-color="var(--shell-light)" />
+                <stop offset="100%" stop-color="var(--shell-dark)" />
+              </linearGradient>
+              <!-- Sliding cap top & side gradients -->
+              <linearGradient id="auraSliderTop" x1="88" y1="52" x2="132" y2="74" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--front-highlight)" />
+                <stop offset="100%" stop-color="var(--shell-mid)" />
+              </linearGradient>
+              <linearGradient id="auraSliderSide" x1="88" y1="62" x2="134" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--shell-light)" />
+                <stop offset="100%" stop-color="var(--shell-dark)" />
+              </linearGradient>
+              <!-- Chamber interior & recessed track -->
+              <linearGradient id="auraTrackGrad" x1="74" y1="68" x2="146" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#141519" />
+                <stop offset="50%" stop-color="#262830" />
+                <stop offset="100%" stop-color="#101114" />
+              </linearGradient>
+              <!-- Tobacco stick paper & metallic band -->
+              <linearGradient id="stickPaper" x1="112" y1="8" x2="134" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E5E5EA" />
+                <stop offset="38%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#C7C7CC" />
+              </linearGradient>
+              <linearGradient id="stickBand" x1="112" y1="42" x2="134" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C59F66" />
+                <stop offset="48%" stop-color="#F5DFB0" />
+                <stop offset="100%" stop-color="#A68049" />
+              </linearGradient>
+              <!-- Warm heating glow -->
+              <radialGradient id="chamberHeatGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFB340" stop-opacity="1" />
+                <stop offset="45%" stop-color="#FF7A00" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#FF3B30" stop-opacity="0" />
+              </radialGradient>
+              <filter id="auraDropShadow" x="32" y="42" width="160" height="288" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000000" flood-opacity="0.2" />
+              </filter>
+              <filter id="ledGlow" x="56" y="100" width="44" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <clipPath id="auraStickClip">
+                <rect x="92" y="0" width="60" height="76" />
+              </clipPath>
+            </defs>
+
+            <!-- Soft ground contact shadow -->
+            <ellipse class="device-floor-shadow" cx="110" cy="306" rx="42" ry="7.5" fill="rgba(0,0,0,0.14)" />
+
+            <!-- Bottom USB-C Charging Plug (authentic Ploom AURA bottom cable) -->
+            <g class="svg-charging-cable">
+              <rect x="98" y="294" width="22" height="19" rx="4.5" fill="#3A3A3D" stroke="rgba(255,255,255,0.14)" stroke-width="0.8" />
+              <circle cx="109" cy="303.5" r="4.5" fill="#2C2C2E" stroke="rgba(255,255,255,0.12)" stroke-width="0.7" />
+              <rect x="105.5" y="313" width="7" height="24" rx="3.5" fill="#48484A" />
+              <circle class="charge-pulse-dot" cx="109" cy="303.5" r="2" fill="#34C759" />
+            </g>
+
+            <!-- Animated Tobacco Stick sliding vertically into the rear-right chamber opening -->
+            <g class="svg-stick-group" clip-path="url(#auraStickClip)">
+              <rect x="112" y="8" width="20" height="72" rx="4" fill="url(#stickPaper)" />
+              <ellipse cx="122" cy="10" rx="10" ry="3" fill="#F5F5F7" stroke="rgba(0,0,0,0.08)" stroke-width="0.8" />
+              <ellipse cx="122" cy="10" rx="6" ry="1.6" fill="#E5E5EA" />
+              <rect x="112" y="40" width="20" height="4.5" fill="url(#stickBand)" />
+              <rect x="112" y="46" width="20" height="1.2" fill="rgba(0,0,0,0.1)" />
+              <rect class="stick-heat-core" x="112" y="54" width="20" height="22" fill="url(#chamberHeatGlow)" />
+            </g>
+
+            <!-- Main Ploom AURA Chassis (3/4 View) -->
+            <g filter="url(#auraDropShadow)">
+              <!-- Right wider matte-satin body shell -->
+              <path
+                d="M104 88 C110 79, 134 69, 152 67 C157 72, 159 80, 159 92 L152 268 C151 286, 132 299, 108 299 C104 299, 101 298, 99 296 L104 88 Z"
+                fill="url(#auraBodyGrad)"
+              />
+
+              <!-- Left narrow glossy curved magnetic front spine -->
+              <path
+                d="M65 89 C69 94, 84 97, 104 95 L103 288 C103 295, 99 299, 93 298 C79 296, 69 285, 68 269 L63 97 C63 93, 64 90, 65 89 Z"
+                fill="url(#auraFrontGrad)"
+              />
+
+              <!-- Subtle recessed vertical seam between glossy front panel and matte body -->
+              <path
+                d="M104 94 C103.5 162, 103 228, 103 288 C103 294, 99 298, 94 298"
+                stroke="rgba(0,0,0,0.34)"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M105.4 95 C105 162, 104.5 228, 104.5 288"
+                stroke="rgba(255,255,255,0.28)"
+                stroke-width="0.9"
+                stroke-linecap="round"
+              />
+
+              <!-- Top sculpted angled crown bevel -->
+              <path
+                d="M65 88 C66 74, 84 58, 114 55 C138 53, 154 60, 156 70 C156 75, 149 78, 136 83 C118 90, 108 95, 101 96 C84 97, 68 94, 65 88 Z"
+                fill="url(#auraCrownGrad)"
+                stroke="rgba(255,255,255,0.36)"
+                stroke-width="1"
+              />
+
+              <!-- Recessed top slider channel + dark heating chamber opening at back-right -->
+              <path
+                d="M78 82 C80 71, 96 61, 118 59 C134 58, 143 62, 142 68 C140 73, 127 81, 106 87 C91 90, 77 88, 78 82 Z"
+                fill="url(#auraTrackGrad)"
+                stroke="rgba(255,255,255,0.16)"
+                stroke-width="0.9"
+              />
+
+              <!-- Rear-right heating chamber circular opening (revealed when slider moves forward-left) -->
+              <ellipse cx="122" cy="68" rx="13.5" ry="6.2" fill="#0B0C0E" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
+              <ellipse class="chamber-inner-glow" cx="122" cy="68" rx="12" ry="5.4" fill="url(#chamberHeatGlow)" />
+
+              <!-- Animated Sliding Cap: Closed = back-right (covering chamber), Open = slides forward-left -->
+              <g class="svg-lid-group">
+                <!-- Cap cylindrical skirt -->
+                <path
+                  d="M105 64 L105 74 C105 78.5, 114 81, 124 80 C133 79, 138 75.5, 138 71.5 L138 62 Z"
+                  fill="url(#auraSliderSide)"
+                />
+                <!-- Cap smooth curved top surface -->
+                <ellipse
+                  cx="121.5"
+                  cy="63"
+                  rx="16.5"
+                  ry="6.8"
+                  transform="rotate(-8 121.5 63)"
+                  fill="url(#auraSliderTop)"
+                  stroke="rgba(255,255,255,0.45)"
+                  stroke-width="0.9"
+                />
+              </g>
+
+              <!-- Front crown rim highlight lip -->
+              <path
+                d="M67 89 C76 94, 92 96, 105 94 C118 89, 138 79, 154 71"
+                stroke="rgba(0,0,0,0.28)"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              />
+
+              <!-- Signature Ploom AURA Razor-Thin Vertical LED Strip on Front Spine -->
+              <g filter="url(#ledGlow)">
+                <rect class="svg-led-strip" x="75.5" y="114" width="3.8" height="36" rx="1.9" fill="var(--led-color)" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Live heating progress bar (visible during preheat/heating) -->
+        <div class="heat-progress-wrap is-hidden" id="heat-progress-wrap">
+          <div class="heat-progress-meta">
+            <span id="heat-progress-title">正在预热</span>
+            <span id="heat-progress-pct">0%</span>
+          </div>
+          <div class="apple-progress-track">
+            <div class="apple-progress-fill" id="heat-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Integrated Apple Battery Bar inside Hero Card -->
+        <div class="hero-battery-strip" id="hero-battery-strip">
+          <div class="hero-batt-left">
+            <div class="mini-ring-box">
+              <svg class="mini-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="mini-ring-track" cx="22" cy="22" r="18" />
+                <circle class="mini-ring-fill" id="battery-ring-fill" cx="22" cy="22" r="18" />
+              </svg>
+              <span class="mini-bolt is-hidden" id="battery-bolt" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M9.5 1.5 3.8 9h4.1l-1.4 5.5L12.2 7H8.1l1.4-5.5Z"/></svg>
+              </span>
+            </div>
+            <div class="hero-batt-text">
+              <div class="hero-batt-main">
+                <span class="hero-batt-pct" id="battery-value">84</span><span class="hero-batt-unit">%</span>
+                <span class="hero-batt-sep">·</span>
+                <span class="hero-batt-status" id="battery-status-text">电量充足</span>
+              </div>
+              <div class="hero-batt-sub" id="battery-health-text">约可抽 17 支</div>
+            </div>
+          </div>
+          <button class="mini-action-btn" id="btn-find-device" type="button">震动找机</button>
+        </div>
+
+        <!-- Demo Interactive State Simulator (visible in Demo Mode so user can test all animations) -->
+        <div class="demo-sim-wrap" id="demo-sim-wrap">
+          <div class="demo-sim-label">动画交互预览（演示模式）</div>
+          <div class="segmented-control" id="demo-state-segment" role="tablist" aria-label="模拟设备状态">
+            <button type="button" class="seg-btn is-active" data-sim="idle">合盖</button>
+            <button type="button" class="seg-btn" data-sim="open">开盖</button>
+            <button type="button" class="seg-btn" data-sim="stick">插烟弹</button>
+            <button type="button" class="seg-btn" data-sim="heating">加热中</button>
+            <button type="button" class="seg-btn" data-sim="charging">充电</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 Heating Modes Card -->
+      <article class="apple-card modes-card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">加热模式</h2>
+            <p class="card-desc" id="mode-active-desc">当前生效：均衡（出厂默认曲线）</p>
+          </div>
+          <button class="text-link-btn" id="btn-open-custom" type="button">自定义曲线</button>
+        </div>
+
+        <!-- Write Progress Indicator (when pushing to real BLE hardware) -->
+        <div class="write-progress-wrap is-hidden" id="write-progress-wrap">
+          <div class="heat-progress-meta">
+            <span>正在写入 Ploom AURA…</span>
+            <span id="write-progress-pct">0%</span>
+          </div>
+          <div class="apple-progress-track">
+            <div class="apple-progress-fill is-blue" id="write-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="四种加热模式">
+          <!-- Populated cleanly by app.mjs -->
+        </div>
+      </article>
+
+      <!-- 7-Day Usage Statistics Card (Apple Health Style) -->
+      <article class="apple-card usage-card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">一周使用统计</h2>
+            <p class="card-desc" id="usage-home-summary">近 7 天共 34 支 · 日均 4.9 支</p>
+          </div>
+          <span class="today-badge" id="usage-today-badge">今日 4 支</span>
+        </div>
+
+        <div class="week-chart" id="home-week-chart" role="img" aria-label="最近7天使用次数柱状图"></div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: STATS ==================== -->
+    <section class="tab-view" id="view-stats" data-tab="stats">
+      <div class="page-header">
+        <h1 class="large-title">使用统计</h1>
+        <p class="page-subtitle">记录仅保存在当前浏览器本地，不上传任何服务器</p>
+      </div>
+
+      <div class="stat-summary-grid">
+        <article class="apple-card stat-kpi">
+          <span class="kpi-label">今日抽吸</span>
+          <span class="kpi-num" id="stats-kpi-today">4</span>
+          <span class="kpi-unit">支</span>
+        </article>
+        <article class="apple-card stat-kpi">
+          <span class="kpi-label">近 7 天总计</span>
+          <span class="kpi-num" id="stats-kpi-week">34</span>
+          <span class="kpi-unit">支</span>
+        </article>
+        <article class="apple-card stat-kpi">
+          <span class="kpi-label">日均消耗</span>
+          <span class="kpi-num" id="stats-kpi-avg">4.9</span>
+          <span class="kpi-unit">支/天</span>
+        </article>
+      </div>
+
+      <article class="apple-card">
+        <div class="card-header-row">
+          <h2 class="card-title">7 日趋势</h2>
+          <span class="card-desc" id="stats-selected-day">点击柱子查看单日详情</span>
+        </div>
+        <div class="week-chart is-tall" id="stats-week-chart"></div>
+      </article>
+
+      <article class="apple-card list-card">
+        <div class="list-section-header">每日明细</div>
+        <div class="inset-list" id="stats-daily-list"></div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 3: SETTINGS (SHELL COLOR LIVES HERE!) ==================== -->
+    <section class="tab-view" id="view-settings" data-tab="settings">
+      <div class="page-header">
+        <h1 class="large-title">设置</h1>
+        <p class="page-subtitle">机身外观、主题与蓝牙连接选项</p>
+      </div>
+
+      <!-- Shell Color Picker — Strictly placed in Settings, NOT on Home -->
+      <article class="apple-card settings-group">
+        <div class="settings-group-header">
+          <div>
+            <h2 class="card-title">机身外观颜色</h2>
+            <p class="card-desc" id="selected-color-label">当前：原色钛金属</p>
+          </div>
+          <div class="color-mini-preview" id="color-mini-preview" aria-hidden="true"></div>
+        </div>
+        <div class="color-swatch-grid" id="color-swatch-grid" role="radiogroup" aria-label="选择机身颜色"></div>
+      </article>
+
+      <!-- Appearance Theme -->
+      <article class="apple-card settings-group">
+        <div class="settings-row-title">界面外观</div>
+        <div class="segmented-control" id="theme-segment">
+          <button type="button" class="seg-btn is-active" data-theme-val="auto">跟随系统</button>
+          <button type="button" class="seg-btn" data-theme-val="light">浅色</button>
+          <button type="button" class="seg-btn" data-theme-val="dark">深色</button>
+        </div>
+      </article>
+
+      <!-- Apple Inset Grouped List -->
+      <article class="apple-card list-card">
+        <div class="inset-list">
+          <button class="list-row-btn" id="btn-replay-onboarding" type="button">
+            <span>重新查看连接动画教学</span>
+            <span class="chevron">›</span>
+          </button>
+          <button class="list-row-btn" id="btn-toggle-demo" type="button">
+            <span id="toggle-demo-label">切换到真实蓝牙连接</span>
+            <span class="chevron">›</span>
+          </button>
+          <button class="list-row-btn is-destructive" id="btn-reset-usage" type="button">
+            <span>清空本地使用统计</span>
+            <span class="chevron">›</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Device Info -->
+      <article class="apple-card list-card">
+        <div class="list-section-header">设备与协议信息</div>
+        <div class="inset-list">
+          <div class="list-row-static">
+            <span>连接方式</span>
+            <span class="list-val" id="info-browser-mode">Web Bluetooth</span>
+          </div>
+          <div class="list-row-static">
+            <span>设备型号</span>
+            <span class="list-val" id="info-model">Ploom AURA</span>
+          </div>
+          <div class="list-row-static">
+            <span>固件版本</span>
+            <span class="list-val" id="info-firmware">—</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- iOS Native Frosted Bottom Tab Bar -->
+  <nav class="tab-bar" aria-label="主导航">
+    <button class="tab-item is-active" data-target="home" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="7" y="2.5" width="10" height="19" rx="4.5"/>
+        <line x1="12" y1="8" x2="12" y2="13.5"/>
+      </svg>
+      <span>设备</span>
+    </button>
+    <button class="tab-item" data-target="stats" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="6" y1="19" x2="6" y2="13"/>
+        <line x1="12" y1="19" x2="12" y2="7"/>
+        <line x1="18" y1="19" x2="18" y2="10"/>
+      </svg>
+      <span>统计</span>
+    </button>
+    <button class="tab-item" data-target="settings" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+      </svg>
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- ==================== FIRST-LAUNCH APPLE ANIMATED ONBOARDING SHEET ==================== -->
+  <div class="sheet-backdrop" id="onboarding-overlay" aria-modal="true" role="dialog" aria-labelledby="ob-title">
+    <div class="apple-sheet onboarding-sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+
+      <div class="ob-stage" id="ob-stage" data-step="0">
+        <!-- Step 0: Pulsing Blue LED Pairing Animation -->
+        <div class="ob-visual is-active" data-ob-step="0">
+          <div class="ob-bt-rings" aria-hidden="true">
+            <span class="bt-ring r1"></span>
+            <span class="bt-ring r2"></span>
+            <span class="bt-ring r3"></span>
+          </div>
+          <svg class="ob-aura-svg" viewBox="0 0 180 240" fill="none" aria-hidden="true">
+            <!-- Slim Ploom AURA 3/4 silhouette for Onboarding Step 1 -->
+            <path d="M84 52 C89 45, 108 38, 121 36 C125 40, 126 46, 126 55 L121 190 C120 204, 106 213, 88 213 C84 213, 82 212, 80 210 L84 52 Z" fill="url(#auraBodyGrad)" />
+            <path d="M54 53 C57 57, 69 59, 84 58 L83 205 C83 210, 80 213, 75 212 C64 210, 57 202, 56 190 L52 59 C52 56, 53 54, 54 53 Z" fill="url(#auraFrontGrad)" />
+            <path d="M84 57 C83.5 110, 83 160, 83 205" stroke="rgba(0,0,0,0.3)" stroke-width="1.2" />
+            <path d="M54 52 C55 41, 69 29, 92 27 C110 25, 123 31, 124 38 C124 42, 118 45, 108 49 C95 54, 87 58, 82 58 C69 59, 56 57, 54 52 Z" fill="url(#auraCrownGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="0.9" />
+            <ellipse cx="97" cy="34" rx="12" ry="5" transform="rotate(-8 97 34)" fill="url(#auraSliderTop)" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
+            <rect class="ob-blue-led" x="62" y="74" width="3.6" height="32" rx="1.8" fill="#007AFF" />
+          </svg>
+        </div>
+
+        <!-- Step 1: Browser / Bluefy Picker Tap Animation -->
+        <div class="ob-visual" data-ob-step="1">
+          <div class="mock-picker-card">
+            <div class="mock-picker-head">选择蓝牙设备</div>
+            <div class="mock-picker-item is-selected">
+              <span class="mock-bt-icon">ᛒ</span>
+              <span class="mock-dev-name">Ploom AURA</span>
+              <span class="mock-signal">已就绪</span>
+            </div>
+            <div class="mock-picker-item">
+              <span class="mock-bt-icon">ᛒ</span>
+              <span class="mock-dev-name">其他附近设备</span>
+              <span class="mock-signal">···</span>
+            </div>
+            <div class="mock-tap-cursor" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Connected Success Animation -->
+        <div class="ob-visual" data-ob-step="2">
+          <div class="ob-success-circle">
+            <svg viewBox="0 0 52 52" fill="none" aria-hidden="true">
+              <path class="ob-check-path" d="M14 27.5 22.5 36 39 18" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ob-copy">
+        <span class="ob-step-tag" id="ob-step-tag">第 1 步 / 共 3 步</span>
+        <h2 class="ob-title" id="ob-title">让 Ploom AURA 进入配对模式</h2>
+        <p class="ob-desc" id="ob-desc">合上顶盖后长按按键约 3 秒，直到正面指示灯开始<strong>缓慢闪烁蓝光</strong>。</p>
+      </div>
+
+      <div class="ob-dots" id="ob-dots" role="tablist" aria-label="教学步骤">
+        <button type="button" class="ob-dot is-active" data-dot="0" aria-label="第 1 步"></button>
+        <button type="button" class="ob-dot" data-dot="1" aria-label="第 2 步"></button>
+        <button type="button" class="ob-dot" data-dot="2" aria-label="第 3 步"></button>
+      </div>
+
+      <div class="ob-actions">
+        <button class="apple-primary-btn" id="btn-ob-next" type="button">下一步</button>
+        <button class="apple-secondary-btn" id="btn-ob-connect" type="button">立即连接 Ploom AURA</button>
+        <button class="apple-text-btn" id="btn-ob-demo" type="button">先体验演示模式</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM HEATING CURVE APPLE SHEET ==================== -->
+  <div class="sheet-backdrop is-hidden" id="custom-sheet-overlay" aria-modal="true" role="dialog" aria-labelledby="custom-sheet-title">
+    <div class="apple-sheet custom-sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="custom-sheet-title">自定义加热曲线</h2>
+        <button class="sheet-close-btn" id="btn-close-custom" type="button" aria-label="关闭">完成</button>
+      </div>
+
+      <div class="curve-canvas-box">
+        <canvas id="curve-canvas" width="600" height="240"></canvas>
+        <div class="curve-caption" id="curve-caption">峰值 300 °C · 总时长 439 秒</div>
+      </div>
+
+      <div class="custom-controls">
+        <div class="control-group">
+          <div class="control-label-row">
+            <span>基底曲线</span>
+          </div>
+          <div class="segmented-control" id="custom-base-segment">
+            <button type="button" class="seg-btn is-active" data-base="delicate">柔和</button>
+            <button type="button" class="seg-btn" data-base="intense">浓烈</button>
+            <button type="button" class="seg-btn" data-base="battery">省电</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <span>保持温度</span>
+            <strong class="tabular-val" id="custom-temp-val">260 °C</strong>
+          </div>
+          <input class="apple-slider" id="custom-temp-slider" type="range" min="240" max="320" step="1" value="260" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <span>保持时长</span>
+            <strong class="tabular-val" id="custom-dur-val">180 秒</strong>
+          </div>
+          <input class="apple-slider" id="custom-dur-slider" type="range" min="30" max="255" step="1" value="180" />
+        </div>
+      </div>
+
+      <button class="apple-primary-btn" id="btn-apply-custom" type="button">应用自定义曲线</button>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="apple-toast" id="apple-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
