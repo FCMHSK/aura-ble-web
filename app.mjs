@@ -8,11 +8,13 @@ import {
   findModeById,
   getChartSeries,
 } from './heating.mjs';
+import { HTML_LANG, I18N, LANG_ORDER, LANG_SHORT } from './i18n.mjs';
 
 const STORAGE_KEYS = {
   onboarded: 'ploom.apple.onboarded.v1',
   color: 'ploom.apple.color.v1',
   theme: 'ploom.apple.theme.v1',
+  lang: 'ploom.apple.lang.v1',
   usage: 'ploom.apple.usage.v1',
   demoMode: 'ploom.apple.demo.v1',
 };
@@ -104,6 +106,9 @@ const uiState = {
   tab: 'home',
   isDemo: true,
   onboardingStep: 0,
+  lang: LANG_ORDER.includes(localStorage.getItem(STORAGE_KEYS.lang))
+    ? localStorage.getItem(STORAGE_KEYS.lang)
+    : 'zh',
   colorId: localStorage.getItem(STORAGE_KEYS.color) || 'titanium',
   theme: localStorage.getItem(STORAGE_KEYS.theme) || 'auto',
   demoSim: {
@@ -124,6 +129,129 @@ const uiState = {
 };
 
 const $ = (id) => document.getElementById(id);
+const t = () => I18N[uiState.lang] || I18N.zh;
+
+function setLanguage(lang, showConfirm = true) {
+  if (!LANG_ORDER.includes(lang)) return;
+  uiState.lang = lang;
+  localStorage.setItem(STORAGE_KEYS.lang, lang);
+  document.documentElement.lang = HTML_LANG[lang];
+
+  applyStaticTranslations();
+  renderModeTiles();
+  renderColorSwatches();
+  renderUsage();
+  renderAll();
+  setOnboardingStep(uiState.onboardingStep);
+  if (!$('custom-sheet-overlay').classList.contains('is-hidden')) {
+    renderCustomCurveCanvas();
+  }
+  if (showConfirm) showToast(t().toastLangSwitched);
+}
+
+function applyStaticTranslations() {
+  const s = t();
+  $('btn-nav-lang').textContent = LANG_SHORT[uiState.lang];
+  $('btn-nav-lang').setAttribute('aria-label', s.ariaLang);
+  $('btn-open-guide').setAttribute('aria-label', s.ariaGuide);
+
+  // Home
+  const homeH1 = document.querySelector('#view-home .large-title');
+  if (homeH1) homeH1.textContent = s.homeTitle;
+  $('home-subtitle').textContent = s.homeSubtitle;
+  const demoLabel = document.querySelector('.demo-sim-label');
+  if (demoLabel) demoLabel.textContent = s.demoLabel;
+  const simBtns = { idle: s.simIdle, open: s.simOpen, stick: s.simStick, heating: s.simHeating, charging: s.simCharging };
+  document.querySelectorAll('#demo-state-segment .seg-btn').forEach((btn) => {
+    if (simBtns[btn.dataset.sim]) btn.textContent = simBtns[btn.dataset.sim];
+  });
+  const modesTitle = document.querySelector('.modes-card .card-title');
+  if (modesTitle) modesTitle.textContent = s.modesTitle;
+  const writeMeta = document.querySelector('#write-progress-wrap .heat-progress-meta span');
+  if (writeMeta) writeMeta.textContent = s.writingProfile;
+  const usageTitle = document.querySelector('.usage-card .card-title');
+  if (usageTitle) usageTitle.textContent = s.usageTitle;
+
+  // Stats
+  const statsH1 = document.querySelector('#view-stats .large-title');
+  if (statsH1) statsH1.textContent = s.statsTitle;
+  const statsSub = document.querySelector('#view-stats .page-subtitle');
+  if (statsSub) statsSub.textContent = s.statsSubtitle;
+  const kpiCards = document.querySelectorAll('.stat-kpi');
+  if (kpiCards[0]) {
+    kpiCards[0].querySelector('.kpi-label').textContent = s.kpiToday;
+    kpiCards[0].querySelector('.kpi-unit').textContent = s.unitStick;
+  }
+  if (kpiCards[1]) {
+    kpiCards[1].querySelector('.kpi-label').textContent = s.kpiWeek;
+    kpiCards[1].querySelector('.kpi-unit').textContent = s.unitStick;
+  }
+  if (kpiCards[2]) {
+    kpiCards[2].querySelector('.kpi-label').textContent = s.kpiAvg;
+    kpiCards[2].querySelector('.kpi-unit').textContent = s.unitStickDay;
+  }
+  const trendTitle = document.querySelector('#view-stats .apple-card .card-title');
+  if (trendTitle) trendTitle.textContent = s.trendTitle;
+  if (!uiState.selectedChartDate) $('stats-selected-day').textContent = s.trendHint;
+  const dailyHdr = document.querySelector('#view-stats .list-section-header');
+  if (dailyHdr) dailyHdr.textContent = s.dailyListHeader;
+
+  // Settings
+  const setH1 = document.querySelector('#view-settings .large-title');
+  if (setH1) setH1.textContent = s.settingsTitle;
+  const setSub = document.querySelector('#view-settings .page-subtitle');
+  if (setSub) setSub.textContent = s.settingsSubtitle;
+  const colorTitle = document.querySelector('#view-settings .settings-group-header .card-title');
+  if (colorTitle) colorTitle.textContent = s.colorTitle;
+  $('settings-theme-title').textContent = s.themeTitle;
+  const themeBtns = { auto: s.themeAuto, light: s.themeLight, dark: s.themeDark };
+  document.querySelectorAll('#theme-segment .seg-btn').forEach((btn) => {
+    if (themeBtns[btn.dataset.themeVal]) btn.textContent = themeBtns[btn.dataset.themeVal];
+  });
+  $('settings-lang-title').textContent = s.langTitle;
+  document.querySelectorAll('#lang-segment .seg-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.langVal === uiState.lang);
+  });
+  const replaySpan = document.querySelector('#btn-replay-onboarding span');
+  if (replaySpan) replaySpan.textContent = s.replayGuide;
+  const resetSpan = document.querySelector('#btn-reset-usage span');
+  if (resetSpan) resetSpan.textContent = s.resetUsage;
+  const infoHdr = document.querySelector('#view-settings .list-section-header');
+  if (infoHdr) infoHdr.textContent = s.infoHeader;
+  const infoRows = document.querySelectorAll('#view-settings .list-row-static > span:first-child');
+  if (infoRows[0]) infoRows[0].textContent = s.infoMethod;
+  if (infoRows[1]) infoRows[1].textContent = s.infoModel;
+  if (infoRows[2]) infoRows[2].textContent = s.infoFirmware;
+
+  // Bottom tab bar
+  const tabMap = { home: s.tabHome, stats: s.tabStats, settings: s.tabSettings };
+  document.querySelectorAll('.tab-item').forEach((btn) => {
+    const label = btn.querySelector('span');
+    if (label && tabMap[btn.dataset.target]) label.textContent = tabMap[btn.dataset.target];
+  });
+
+  // Onboarding static labels
+  const pickerHead = document.querySelector('.mock-picker-head');
+  if (pickerHead) pickerHead.textContent = s.obPickerHead;
+  const pickerReady = document.querySelector('.mock-picker-item.is-selected .mock-signal');
+  if (pickerReady) pickerReady.textContent = s.obPickerReady;
+  const pickerOther = document.querySelector('.mock-picker-item:not(.is-selected) .mock-dev-name');
+  if (pickerOther) pickerOther.textContent = s.obPickerOther;
+  $('btn-ob-connect').textContent = s.obConnectBtn;
+  $('btn-ob-demo').textContent = s.obDemoBtn;
+
+  // Custom curve sheet
+  $('custom-sheet-title').textContent = s.customTitle;
+  $('btn-close-custom').textContent = s.customDone;
+  const ctrlLabels = document.querySelectorAll('#custom-sheet-overlay .control-label-row > span:first-child');
+  if (ctrlLabels[0]) ctrlLabels[0].textContent = s.customBase;
+  if (ctrlLabels[1]) ctrlLabels[1].textContent = s.customTemp;
+  if (ctrlLabels[2]) ctrlLabels[2].textContent = s.customDur;
+  document.querySelectorAll('#custom-base-segment .seg-btn').forEach((btn) => {
+    if (s.modeNames[btn.dataset.base]) btn.textContent = s.modeNames[btn.dataset.base];
+  });
+  $('btn-apply-custom').textContent = s.customApply;
+}
 
 /* ==================== Usage Storage Helpers ==================== */
 function dateKey(date) {
@@ -134,7 +262,7 @@ function dateKey(date) {
 }
 
 function getLast7Days() {
-  const labels = ['日', '一', '二', '三', '四', '五', '六'];
+  const s = t();
   const days = [];
   const now = new Date();
   for (let offset = 6; offset >= 0; offset--) {
@@ -142,7 +270,7 @@ function getLast7Days() {
     dt.setDate(now.getDate() - offset);
     days.push({
       key: dateKey(dt),
-      label: offset === 0 ? '今天' : `周${labels[dt.getDay()]}`,
+      label: offset === 0 ? s.todayLabel : `${s.weekdayPrefix}${s.weekdays[dt.getDay()]}`,
       shortDate: `${dt.getMonth() + 1}/${dt.getDate()}`,
       isToday: offset === 0,
     });
@@ -212,7 +340,8 @@ function applyShellFinish(colorId) {
   root.setProperty('--shell-dark', finish.dark);
   root.setProperty('--shell-filter', finish.filter);
 
-  $('selected-color-label').textContent = `当前：${finish.name}`;
+  const colorName = t().colorNames[finish.id] || finish.name;
+  $('selected-color-label').textContent = t().colorCurrent(colorName);
   document.querySelectorAll('.swatch-btn').forEach((btn) => {
     const active = btn.dataset.colorId === finish.id;
     btn.classList.toggle('is-selected', active);
@@ -226,7 +355,7 @@ function renderColorSwatches() {
     (c) => `
       <button type="button" class="swatch-btn" data-color-id="${c.id}" role="radio" aria-checked="false">
         <span class="swatch-dot" style="background: linear-gradient(135deg, ${c.light}, ${c.mid}, ${c.dark});"></span>
-        <span class="swatch-name">${c.name}</span>
+        <span class="swatch-name">${t().colorNames[c.id] || c.name}</span>
       </button>
     `
   ).join('');
@@ -234,8 +363,8 @@ function renderColorSwatches() {
   grid.querySelectorAll('.swatch-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       applyShellFinish(btn.dataset.colorId);
-      const finish = SHELL_FINISHES.find((c) => c.id === btn.dataset.colorId);
-      showToast(`已切换机身颜色：${finish.name}`);
+      const name = t().colorNames[btn.dataset.colorId] || btn.dataset.colorId;
+      showToast(t().toastColor(name));
     });
   });
 
@@ -290,8 +419,8 @@ function startHeatingSimulation() {
 
     $('hero-temp-num').textContent = String(currentTemp);
     $('hero-timer-chip').textContent = formatTimer(totalSession - uiState.heatElapsedSec);
-    $('heat-progress-title').textContent = isPreheating ? '正在急速预热' : '恒温加热 · 可抽吸';
-    $('heat-progress-pct').textContent = isPreheating ? `预热 ${pct}%` : `剩余 ${pct}%`;
+    $('heat-progress-title').textContent = isPreheating ? t().heatTitlePreheat : t().heatTitleHold;
+    $('heat-progress-pct').textContent = isPreheating ? t().heatPctPreheat(pct) : t().heatPctRemain(pct);
 
     const ringCirc = 2 * Math.PI * 54; // ~339.29
     const ringEl = $('heat-ring-fill');
@@ -301,14 +430,14 @@ function startHeatingSimulation() {
     }
 
     if (uiState.isDemo && uiState.demoSim.phase === 'heating') {
-      $('hero-phase-label').textContent = isPreheating ? '预热中' : '加热中 · 可抽吸';
+      $('hero-phase-label').textContent = isPreheating ? t().phasePreheat : t().phaseHeating;
     }
 
     if (uiState.heatElapsedSec >= totalSession) {
       stopHeatingTimer();
       if (uiState.isDemo) {
         setDemoPhase('open');
-        showToast('本次加热已完成');
+        showToast(t().toastHeatDone);
       }
     }
   };
@@ -378,6 +507,7 @@ function getEffectiveDeviceSnapshot() {
 function renderAll() {
   const snap = getEffectiveDeviceSnapshot();
 
+  const s = t();
   // 1. Top Nav Connection Pill
   const pill = $('nav-conn-pill');
   const navText = $('nav-conn-text');
@@ -385,20 +515,20 @@ function renderAll() {
 
   if (uiState.isDemo) {
     pill.dataset.state = 'demo';
-    navText.textContent = '演示模式';
-    connectBtnText.textContent = '连接真机';
+    navText.textContent = s.navDemo;
+    connectBtnText.textContent = s.navConnectReal;
   } else if (snap.link === 'ready') {
     pill.dataset.state = 'ready';
-    navText.textContent = '已连接';
-    connectBtnText.textContent = '断开连接';
+    navText.textContent = s.navConnected;
+    connectBtnText.textContent = s.navDisconnect;
   } else if (snap.link === 'connecting') {
     pill.dataset.state = 'connecting';
-    navText.textContent = '连接中…';
-    connectBtnText.textContent = '连接中…';
+    navText.textContent = s.navConnecting;
+    connectBtnText.textContent = s.navConnecting;
   } else {
     pill.dataset.state = 'idle';
-    navText.textContent = '未连接';
-    connectBtnText.textContent = '连接设备';
+    navText.textContent = s.navIdle;
+    connectBtnText.textContent = s.navConnect;
   }
 
   // 2. Hero Device Visual & Phase
@@ -410,15 +540,15 @@ function renderAll() {
   stage.dataset.stick = snap.stickInserted ? 'inserted' : 'none';
 
   const phaseTextMap = {
-    idle: '合盖待机',
-    open: '已开盖 · 等待插入烟弹',
-    stick: '烟弹已插入 · 准备加热',
-    preheat: '预热中',
-    heating: '加热中 · 可抽吸',
-    charging: '充电中',
-    alert: '设备温度或状态异常',
+    idle: s.phaseIdle,
+    open: s.phaseOpen,
+    stick: s.phaseStick,
+    preheat: s.phasePreheat,
+    heating: s.phaseHeating,
+    charging: s.phaseCharging,
+    alert: s.phaseAlert,
   };
-  $('hero-phase-label').textContent = phaseTextMap[snap.phase] || '合盖待机';
+  $('hero-phase-label').textContent = phaseTextMap[snap.phase] || s.phaseIdle;
 
   const isHeating = snap.phase === 'preheat' || snap.phase === 'heating';
   if (isHeating && !uiState.heatTimer) {
@@ -443,35 +573,36 @@ function renderAll() {
   $('battery-value').textContent = snap.battery === null ? '--' : String(pct);
   $('battery-bolt').classList.toggle('is-hidden', !snap.charging);
   $('battery-status-text').textContent = snap.charging
-    ? '正在充电'
+    ? s.battCharging
     : snap.battery === null
-      ? '等待连接'
+      ? s.battWaiting
       : pct >= 50
-        ? '电量充足'
+        ? s.battFull
         : pct >= 20
-          ? '电量适中'
-          : '电量偏低';
+          ? s.battMedium
+          : s.battLow;
   $('battery-health-text').textContent =
-    snap.battery === null ? '连接后实时读取' : `约可抽 ${Math.max(1, Math.round(pct / 5))} 支`;
+    snap.battery === null ? s.battEstimateWaiting : s.battEstimate(Math.max(1, Math.round(pct / 5)));
 
   const findBtn = $('btn-find-device');
-  findBtn.textContent = snap.vibrating ? '停止震动' : '震动找机';
+  findBtn.textContent = snap.vibrating ? s.stopVibrate : s.findDevice;
   findBtn.classList.toggle('is-active', snap.vibrating);
 
-  // 5. 4 Heating Modes Grid & Write Progress
+  // 5. 5 Heating Modes Grid & Write Progress
   $('write-progress-wrap').classList.toggle('is-hidden', !snap.writingProfile);
   if (snap.writingProfile) {
     $('write-progress-pct').textContent = `${snap.writeProgress}%`;
     $('write-progress-fill').style.width = `${snap.writeProgress}%`;
   }
 
-  const activeProfile =
+  const modeName = s.modeNames[snap.activeModeId] || s.modeNames.balanced;
+  const modeSub =
     snap.activeModeId === 'custom'
-      ? { name: '自定义曲线', subtitle: `${uiState.customTemp}°C · ${uiState.customDuration}秒` }
-      : findModeById(snap.activeModeId);
-  $('mode-active-desc').textContent = `当前生效：${activeProfile.name}（${activeProfile.subtitle}）`;
+      ? s.customSub(uiState.customTemp, uiState.customDuration)
+      : s.modeSubs[snap.activeModeId] || s.modeSubs.balanced;
+  $('mode-active-desc').textContent = s.modeActiveDesc(modeName, modeSub);
   const modeChip = $('hero-mode-chip');
-  if (modeChip) modeChip.textContent = `${activeProfile.name}模式`;
+  if (modeChip) modeChip.textContent = s.modeChip(modeName);
 
   document.querySelectorAll('.mode-tile').forEach((tile) => {
     const selected = tile.dataset.modeId === snap.activeModeId;
@@ -480,12 +611,12 @@ function renderAll() {
   });
 
   // 6. Settings Info
-  $('toggle-demo-label').textContent = uiState.isDemo ? '退出并连接真实蓝牙设备' : '切换到演示模式';
+  $('toggle-demo-label').textContent = uiState.isDemo ? s.toggleToReal : s.toggleToDemo;
   $('info-browser-mode').textContent = ble.isBluefy
-    ? 'iOS Bluefy Web Bluetooth'
+    ? s.browserBluefy
     : ble.isSupported
-      ? 'Web Bluetooth 已支持'
-      : '当前浏览器不支持蓝牙';
+      ? s.browserSupported
+      : s.browserUnsupported;
   $('info-model').textContent = snap.model;
   $('info-firmware').textContent = snap.firmware;
 }
@@ -507,7 +638,7 @@ function renderModeTiles() {
       (m) => `
       <button type="button" class="mode-tile" data-mode-id="${m.id}" data-accent="${m.accent}" role="radio" aria-checked="false">
         <span class="mode-icon">${MODE_ICONS[m.id]}</span>
-        <span class="mode-name">${m.name}</span>
+        <span class="mode-name">${t().modeNames[m.id] || m.name}</span>
       </button>
     `
     )
@@ -526,24 +657,25 @@ function renderModeTiles() {
 
 async function handleSelectMode(modeId) {
   const profile = findModeById(modeId);
+  const name = t().modeNames[profile.id] || profile.name;
   if (uiState.isDemo) {
     uiState.demoSim.activeModeId = profile.id;
     renderAll();
-    showToast(`已切换为「${profile.name}」模式`);
+    showToast(t().toastModeDemo(name));
     return;
   }
 
   if (ble.state.link !== 'ready') {
-    showToast('请先连接 Ploom AURA 设备');
+    showToast(t().toastConnectFirst);
     return;
   }
 
   try {
-    showToast(`正在写入「${profile.name}」模式…`);
+    showToast(t().toastWritingMode(name));
     await ble.writeProfile(profile);
-    showToast(`「${profile.name}」模式已生效`);
+    showToast(t().toastModeApplied(name));
   } catch (err) {
-    showBanner(err.message || '写入加热模式失败');
+    showBanner(err.message || t().errWriteMode);
   }
 }
 
@@ -555,8 +687,9 @@ function renderUsage() {
   const todayCount = series[series.length - 1]?.count ?? 0;
   const maxVal = Math.max(4, ...series.map((d) => d.count));
 
-  $('usage-home-summary').textContent = `近 7 天共 ${total} 支 · 日均 ${avg} 支`;
-  $('usage-today-badge').textContent = `今日 ${todayCount} 支`;
+  const s = t();
+  $('usage-home-summary').textContent = s.usageSummary(total, avg);
+  $('usage-today-badge').textContent = s.usageTodayBadge(todayCount);
   $('stats-kpi-today').textContent = String(todayCount);
   $('stats-kpi-week').textContent = String(total);
   $('stats-kpi-avg').textContent = avg;
@@ -573,7 +706,7 @@ function renderUsage() {
           .filter(Boolean)
           .join(' ');
         return `
-          <button type="button" class="${cls}" data-date="${d.key}" aria-label="${d.label} ${d.count} 支">
+          <button type="button" class="${cls}" data-date="${d.key}" aria-label="${d.label} ${s.stickCount(d.count)}">
             <span class="bar-count">${d.count}</span>
             <span class="bar-track">
               <span class="bar-fill" style="height: ${hPct}%"></span>
@@ -589,7 +722,7 @@ function renderUsage() {
         const hit = series.find((x) => x.key === col.dataset.date);
         if (!hit) return;
         uiState.selectedChartDate = hit.key;
-        $('stats-selected-day').textContent = `${hit.shortDate}（${hit.label}）：${hit.count} 支`;
+        $('stats-selected-day').textContent = s.trendDayDetail(hit.shortDate, hit.label, hit.count);
         renderUsage();
       });
     });
@@ -605,7 +738,7 @@ function renderUsage() {
       (d) => `
         <div class="list-row-static">
           <span>${d.shortDate} · ${d.label}</span>
-          <strong class="list-val">${d.count} 支</strong>
+          <strong class="list-val">${s.stickCount(d.count)}</strong>
         </div>
       `
     )
@@ -619,8 +752,8 @@ function renderCustomCurveCanvas() {
   const { points, totalSeconds, peakTemp } = getChartSeries(profile);
 
   $('custom-temp-val').textContent = `${uiState.customTemp} °C`;
-  $('custom-dur-val').textContent = `${uiState.customDuration} 秒`;
-  $('curve-caption').textContent = `峰值 ${peakTemp} °C · 配方总时长 ${totalSeconds} 秒`;
+  $('custom-dur-val').textContent = t().customDurVal(uiState.customDuration);
+  $('curve-caption').textContent = t().customCaption(peakTemp, totalSeconds);
 
   const canvas = $('curve-canvas');
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -769,7 +902,7 @@ function setDemoPhase(nextPhase) {
         uiState.demoSim.phase = 'stick';
         renderAll();
         triggerStickInsertionFX();
-        showToast('检测到烟弹插入 · 准备加热');
+        showToast(t().toastStickIn);
       }, 200)
     );
     return;
@@ -779,11 +912,11 @@ function setDemoPhase(nextPhase) {
 
   if (nextPhase === 'stick' && prevPhase !== 'stick') {
     triggerStickInsertionFX();
-    showToast('检测到烟弹插入 · 准备加热');
+    showToast(t().toastStickIn);
   } else if (nextPhase === 'open') {
-    showToast('盒盖已滑开');
+    showToast(t().toastLidOpen);
   } else if (nextPhase === 'charging') {
-    showToast('已接入 USB-C 充电');
+    showToast(t().toastCharging);
   }
 
   renderAll();
@@ -791,8 +924,9 @@ function setDemoPhase(nextPhase) {
 
 /* ==================== First-Launch Animated Onboarding ==================== */
 function setOnboardingStep(index) {
-  uiState.onboardingStep = Math.max(0, Math.min(ONBOARDING_STEPS.length - 1, index));
-  const step = ONBOARDING_STEPS[uiState.onboardingStep];
+  const steps = t().obSteps;
+  uiState.onboardingStep = Math.max(0, Math.min(steps.length - 1, index));
+  const step = steps[uiState.onboardingStep];
 
   $('ob-step-tag').textContent = step.tag;
   $('ob-title').textContent = step.title;
@@ -826,13 +960,13 @@ async function triggerBleConnect() {
     const ok = await ble.connect();
     if (ok) {
       closeOnboarding();
-      showToast('Ploom AURA 已连接');
+      showToast(t().toastConnected);
     } else {
       // User cancelled picker — return gracefully
       renderAll();
     }
   } catch (err) {
-    showBanner(err.message || '连接蓝牙失败，请确认使用 Bluefy 或 Chrome。');
+    showBanner(err.message || t().errConnect);
     renderAll();
   }
 }
@@ -856,11 +990,15 @@ function wireEvents() {
   });
 
   // Top Nav Actions
+  $('btn-nav-lang').addEventListener('click', () => {
+    const nextIdx = (LANG_ORDER.indexOf(uiState.lang) + 1) % LANG_ORDER.length;
+    setLanguage(LANG_ORDER[nextIdx]);
+  });
   $('btn-open-guide').addEventListener('click', openOnboarding);
   $('btn-nav-connect').addEventListener('click', () => {
     if (!uiState.isDemo && ble.state.link === 'ready') {
       ble.disconnect();
-      showToast('已断开蓝牙连接');
+      showToast(t().toastDisconnected);
       renderAll();
     } else {
       triggerBleConnect();
@@ -878,11 +1016,11 @@ function wireEvents() {
     if (uiState.isDemo) {
       uiState.demoSim.vibrating = !uiState.demoSim.vibrating;
       renderAll();
-      showToast(uiState.demoSim.vibrating ? '演示：设备正在震动闪灯' : '已停止震动');
+      showToast(uiState.demoSim.vibrating ? t().toastVibOn : t().toastVibOff);
       return;
     }
     if (ble.state.link !== 'ready') {
-      showToast('请先连接 Ploom AURA');
+      showToast(t().toastConnectFirst);
       return;
     }
     await ble.toggleFindDevice();
@@ -890,7 +1028,7 @@ function wireEvents() {
 
   // Onboarding Controls
   $('btn-ob-next').addEventListener('click', () => {
-    if (uiState.onboardingStep < ONBOARDING_STEPS.length - 1) {
+    if (uiState.onboardingStep < t().obSteps.length - 1) {
       setOnboardingStep(uiState.onboardingStep + 1);
     } else {
       closeOnboarding();
@@ -902,7 +1040,7 @@ function wireEvents() {
     closeOnboarding();
     renderAll();
     renderUsage();
-    showToast('已进入演示模式，可点击预览所有动画');
+    showToast(t().toastDemoEntered);
   });
   document.querySelectorAll('.ob-dot').forEach((dot) => {
     dot.addEventListener('click', () => setOnboardingStep(Number(dot.dataset.dot)));
@@ -944,24 +1082,27 @@ function wireEvents() {
     if (uiState.isDemo) {
       uiState.demoSim.activeModeId = 'custom';
       renderAll();
-      showToast(`已应用自定义曲线（${uiState.customTemp}°C / ${uiState.customDuration}s）`);
+      showToast(t().toastCustomDemo(uiState.customTemp, uiState.customDuration));
       return;
     }
     if (ble.state.link !== 'ready') {
-      showToast('请先连接 Ploom AURA 再写入曲线');
+      showToast(t().toastCustomConnectFirst);
       return;
     }
     try {
       await ble.writeProfile(profile);
-      showToast('自定义曲线已写入设备');
+      showToast(t().toastCustomApplied);
     } catch (err) {
-      showBanner(err.message || '写入自定义曲线失败');
+      showBanner(err.message || t().errWriteCustom);
     }
   });
 
   // Settings Actions
   document.querySelectorAll('#theme-segment .seg-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.themeVal));
+  });
+  document.querySelectorAll('#lang-segment .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.langVal));
   });
   $('btn-replay-onboarding').addEventListener('click', openOnboarding);
   $('btn-toggle-demo').addEventListener('click', () => {
@@ -972,13 +1113,13 @@ function wireEvents() {
       uiState.isDemo = true;
       renderAll();
       renderUsage();
-      showToast('已切换回演示模式');
+      showToast(t().toastDemoEntered);
     }
   });
   $('btn-reset-usage').addEventListener('click', () => {
     saveRealUsageMap({});
     renderUsage();
-    showToast('已清空本地使用记录');
+    showToast(t().toastUsageReset);
   });
 
   // Real BLE Client Events
@@ -988,17 +1129,19 @@ function wireEvents() {
   });
   ble.addEventListener('stickinserted', () => {
     triggerStickInsertionFX();
-    showToast('检测到烟弹插入');
+    showToast(t().toastStickIn);
   });
   ble.addEventListener('sessioncomplete', () => {
     incrementTodayUsage();
-    showToast('已记录本次抽吸');
+    showToast(t().toastSessionLogged);
   });
 }
 
 /* ==================== Bootstrap ==================== */
 function init() {
+  document.documentElement.lang = HTML_LANG[uiState.lang];
   applyTheme(uiState.theme);
+  applyStaticTranslations();
   renderModeTiles();
   renderColorSwatches();
   renderUsage();
