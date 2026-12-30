@@ -1,0 +1,1693 @@
+/* ==========================================================================
+   Ploom AURA — Apple Human Interface Guidelines (HIG) Design System
+   Light & Dark adaptive semantic tokens, frosted glass, spring motion
+   ========================================================================== */
+
+:root {
+  /* Apple HIG Light Mode Tokens */
+  --bg-grouped: #f2f2f7;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-secondary: #e5e5ea;
+  --bg-tertiary: rgba(118, 118, 128, 0.12);
+  --bg-glass: rgba(242, 242, 247, 0.78);
+  --bg-tabbar: rgba(249, 249, 251, 0.84);
+
+  --label-primary: #1d1d1f;
+  --label-secondary: rgba(60, 60, 67, 0.62);
+  --label-tertiary: rgba(60, 60, 67, 0.34);
+  --separator: rgba(60, 60, 67, 0.13);
+
+  /* Apple System Accents */
+  --blue: #007aff;
+  --blue-soft: rgba(0, 122, 255, 0.12);
+  --green: #34c759;
+  --green-soft: rgba(52, 199, 89, 0.14);
+  --orange: #ff9500;
+  --orange-soft: rgba(255, 149, 0, 0.15);
+  --teal: #30b0c7;
+  --teal-soft: rgba(48, 176, 199, 0.14);
+  --red: #ff3b30;
+  --red-soft: rgba(255, 59, 48, 0.13);
+
+  /* Default Device Shell Finish: Natural Titanium */
+  --shell-light: #e5e5ea;
+  --shell-mid: #c4c4cc;
+  --shell-dark: #93939d;
+  --shell-shadow: #6e6e78;
+  --front-light: #d6d6de;
+  --front-highlight: #f7f7fa;
+  --lid-light: #dcdce2;
+  --lid-dark: #aeaeb8;
+  --shell-ink: #2c2c2e;
+  --led-color: rgba(255, 255, 255, 0.72);
+
+  /* Apple Geometry & Spring Easing */
+  --radius-card: 22px;
+  --radius-inner: 14px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 0.5px 1px rgba(0, 0, 0, 0.05);
+  --shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.24);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.48, 0.64, 1);
+
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg-grouped: #000000;
+    --bg-card: #1c1c1e;
+    --bg-elevated: #2c2c2e;
+    --bg-secondary: #2c2c2e;
+    --bg-tertiary: rgba(118, 118, 128, 0.24);
+    --bg-glass: rgba(18, 18, 20, 0.78);
+    --bg-tabbar: rgba(22, 22, 24, 0.84);
+
+    --label-primary: #f5f5f7;
+    --label-secondary: rgba(235, 235, 245, 0.64);
+    --label-tertiary: rgba(235, 235, 245, 0.34);
+    --separator: rgba(84, 84, 88, 0.42);
+
+    --blue: #0a84ff;
+    --blue-soft: rgba(10, 132, 255, 0.2);
+    --green: #30d158;
+    --green-soft: rgba(48, 209, 88, 0.2);
+    --orange: #ff9f0a;
+    --orange-soft: rgba(255, 159, 10, 0.2);
+    --teal: #40c8e0;
+    --teal-soft: rgba(64, 200, 224, 0.2);
+    --red: #ff453a;
+    --red-soft: rgba(255, 69, 58, 0.2);
+    --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-grouped: #000000;
+  --bg-card: #1c1c1e;
+  --bg-elevated: #2c2c2e;
+  --bg-secondary: #2c2c2e;
+  --bg-tertiary: rgba(118, 118, 128, 0.24);
+  --bg-glass: rgba(18, 18, 20, 0.78);
+  --bg-tabbar: rgba(22, 22, 24, 0.84);
+
+  --label-primary: #f5f5f7;
+  --label-secondary: rgba(235, 235, 245, 0.64);
+  --label-tertiary: rgba(235, 235, 245, 0.34);
+  --separator: rgba(84, 84, 88, 0.42);
+
+  --blue: #0a84ff;
+  --blue-soft: rgba(10, 132, 255, 0.2);
+  --green: #30d158;
+  --green-soft: rgba(48, 209, 88, 0.2);
+  --orange: #ff9f0a;
+  --orange-soft: rgba(255, 159, 10, 0.2);
+  --teal: #40c8e0;
+  --teal-soft: rgba(64, 200, 224, 0.2);
+  --red: #ff453a;
+  --red-soft: rgba(255, 69, 58, 0.2);
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-grouped);
+  color: var(--label-primary);
+  font-family: var(--font-apple);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==================== Top Frosted Navigation Bar ==================== */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-glass);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 0.5px solid var(--separator);
+  padding-top: env(safe-area-inset-top);
+}
+
+.nav-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  height: 52px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-brand {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-tertiary);
+  color: var(--label-secondary);
+}
+
+.conn-pill .conn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.conn-pill[data-state="ready"] {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.conn-pill[data-state="ready"] .conn-dot {
+  background: var(--green);
+}
+
+.conn-pill[data-state="connecting"] {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.conn-pill[data-state="connecting"] .conn-dot {
+  background: var(--blue);
+  animation: pulseDot 1s ease-in-out infinite;
+}
+
+.icon-pill-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--label-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s var(--ease-spring), opacity 0.18s;
+}
+
+.icon-pill-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.connect-pill-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.18s var(--ease-spring), opacity 0.18s;
+}
+
+.connect-pill-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.connect-pill-btn:active,
+.icon-pill-btn:active {
+  transform: scale(0.95);
+  opacity: 0.85;
+}
+
+/* ==================== Main Container & Typography ==================== */
+.app-main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 14px 16px calc(92px + env(safe-area-inset-bottom));
+}
+
+.tab-view {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  animation: viewFadeIn 0.28s var(--ease-spring);
+}
+
+.tab-view.is-active {
+  display: flex;
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header {
+  padding: 4px 4px 2px;
+}
+
+.large-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--label-secondary);
+}
+
+/* ==================== Apple Cards ==================== */
+.apple-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.card-desc {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--label-secondary);
+}
+
+.text-link-btn {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--blue);
+  padding: 4px 2px;
+  white-space: nowrap;
+}
+
+.apple-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: var(--radius-inner);
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.banner-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: inherit;
+}
+
+/* ==================== Hero Device Stage & Physical Animations ==================== */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+}
+
+.live-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tertiary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s var(--ease-spring), color 0.3s;
+}
+
+.status-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--label-tertiary);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.hero-card[data-phase="open"] .live-status-badge {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.hero-card[data-phase="open"] .status-led {
+  background: var(--blue);
+}
+
+.hero-card[data-phase="stick"] .live-status-badge {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+.hero-card[data-phase="stick"] .status-led {
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+}
+
+.hero-card[data-phase="preheat"] .live-status-badge,
+.hero-card[data-phase="heating"] .live-status-badge {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+.hero-card[data-phase="preheat"] .status-led,
+.hero-card[data-phase="heating"] .status-led {
+  background: var(--orange);
+  box-shadow: 0 0 10px var(--orange);
+  animation: pulseDot 1.1s ease-in-out infinite;
+}
+
+.hero-card[data-phase="charging"] .live-status-badge {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.hero-card[data-phase="charging"] .status-led {
+  background: var(--green);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.hero-temp-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.temp-num {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--orange);
+}
+
+.temp-unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orange);
+}
+
+.timer-chip {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Interactive Device Visual Stage */
+.device-stage {
+  position: relative;
+  height: 296px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 8px;
+  user-select: none;
+}
+
+.aura-svg {
+  position: relative;
+  z-index: 3;
+  width: 210px;
+  height: 300px;
+  overflow: visible;
+  transition: transform 0.55s var(--ease-spring);
+}
+
+/* Ambient Background Glow */
+.ambient-glow {
+  position: absolute;
+  z-index: 1;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.1) 0%, transparent 70%);
+  opacity: 0.45;
+  transform: scale(0.9);
+  transition: background 0.5s, opacity 0.5s, transform 0.5s var(--ease-spring);
+}
+
+.device-stage[data-phase="stick"] .ambient-glow {
+  background: radial-gradient(circle, rgba(48, 176, 199, 0.28) 0%, transparent 70%);
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.device-stage[data-phase="preheat"] .ambient-glow,
+.device-stage[data-phase="heating"] .ambient-glow {
+  background: radial-gradient(circle, rgba(255, 149, 0, 0.36) 0%, rgba(255, 59, 48, 0.12) 45%, transparent 72%);
+  opacity: 1;
+  animation: thermalAura 2.2s ease-in-out infinite;
+}
+
+.device-stage[data-phase="charging"] .ambient-glow {
+  background: radial-gradient(circle, rgba(52, 199, 89, 0.26) 0%, transparent 70%);
+  opacity: 1;
+  animation: thermalAura 2.6s ease-in-out infinite;
+}
+
+@keyframes thermalAura {
+  0%, 100% { transform: scale(0.96); opacity: 0.85; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+
+/* Authentic Ploom AURA Top Slider Cap Animation:
+   Closed = resting at rear-right covering chamber;
+   Open = smoothly slides forward-left down the recessed track, exposing the rear-right chamber! */
+.svg-lid-group {
+  transform: translate(0px, 0px);
+  opacity: 1;
+  transition: transform 0.52s var(--ease-spring);
+}
+
+.device-stage[data-lid="open"] .svg-lid-group {
+  transform: translate(-25px, 12px);
+}
+
+/* Tobacco Stick Insertion Animation (glides cleanly down into rear-right chamber) */
+.svg-stick-group {
+  transform: translateY(-64px);
+  opacity: 0;
+  transition: transform 0.62s var(--ease-bounce), opacity 0.25s ease-out;
+}
+
+.device-stage[data-stick="inserted"] .svg-stick-group {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Stick Insertion Shockwave & Sparkles aligned to rear-right chamber */
+.insert-fx {
+  position: absolute;
+  z-index: 4;
+  top: 62px;
+  left: calc(50% + 12px);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.insert-ring {
+  position: absolute;
+  left: -42px;
+  top: -16px;
+  width: 84px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  opacity: 0;
+  transform: scale(0.35);
+}
+
+.insert-fx.is-bursting .insert-ring.r1 {
+  animation: insertRingWave 0.85s var(--ease-spring) forwards;
+}
+
+.insert-fx.is-bursting .insert-ring.r2 {
+  border-color: var(--blue);
+  animation: insertRingWave 0.95s var(--ease-spring) 0.12s forwards;
+}
+
+@keyframes insertRingWave {
+  0% { opacity: 0.95; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+.insert-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  opacity: 0;
+}
+
+.insert-fx.is-bursting .insert-spark.s1 { animation: sparkFly1 0.72s var(--ease-spring) forwards; background: var(--teal); }
+.insert-fx.is-bursting .insert-spark.s2 { animation: sparkFly2 0.72s var(--ease-spring) 0.04s forwards; background: var(--blue); }
+.insert-fx.is-bursting .insert-spark.s3 { animation: sparkFly3 0.72s var(--ease-spring) 0.06s forwards; background: #5ac8fa; }
+.insert-fx.is-bursting .insert-spark.s4 { animation: sparkFly4 0.72s var(--ease-spring) 0.03s forwards; background: var(--teal); }
+.insert-fx.is-bursting .insert-spark.s5 { animation: sparkFly5 0.72s var(--ease-spring) 0.08s forwards; background: #ffffff; }
+.insert-fx.is-bursting .insert-spark.s6 { animation: sparkFly6 0.72s var(--ease-spring) 0.05s forwards; background: var(--blue); }
+
+@keyframes sparkFly1 { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(-44px, -22px) scale(0.2); } }
+@keyframes sparkFly2 { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(46px, -18px) scale(0.2); } }
+@keyframes sparkFly3 { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(-30px, -36px) scale(0.2); } }
+@keyframes sparkFly4 { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(32px, -34px) scale(0.2); } }
+@keyframes sparkFly5 { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(-52px, 4px) scale(0.2); } }
+@keyframes sparkFly6 { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(52px, 6px) scale(0.2); } }
+
+/* Heating Chamber Glow & Rising Thermal Waves */
+.chamber-inner-glow,
+.stick-heat-core {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.device-stage[data-phase="preheat"] .chamber-inner-glow,
+.device-stage[data-phase="heating"] .chamber-inner-glow,
+.device-stage[data-phase="preheat"] .stick-heat-core,
+.device-stage[data-phase="heating"] .stick-heat-core {
+  opacity: 1;
+  animation: emberPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes emberPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.heat-waves {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: calc(50% + 12px);
+  transform: translateX(-50%);
+  width: 84px;
+  height: 70px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.device-stage[data-phase="preheat"] .heat-waves,
+.device-stage[data-phase="heating"] .heat-waves {
+  opacity: 1;
+}
+
+.heat-wave {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(to top, rgba(255, 149, 0, 0.45), rgba(255, 204, 0, 0));
+  filter: blur(5px);
+  animation: riseHeat 1.9s ease-in-out infinite;
+}
+
+.heat-wave.w1 { left: 16px; animation-delay: 0s; }
+.heat-wave.w2 { left: 38px; animation-delay: 0.55s; height: 56px; }
+.heat-wave.w3 { left: 60px; animation-delay: 1.1s; }
+
+@keyframes riseHeat {
+  0% { transform: translateY(12px) scaleX(0.8); opacity: 0; }
+  35% { opacity: 0.85; }
+  100% { transform: translateY(-34px) scaleX(1.35); opacity: 0; }
+}
+
+/* Signature Vertical LED Strip States */
+.svg-led-strip {
+  transition: fill 0.35s ease, opacity 0.35s ease;
+}
+
+.device-stage[data-phase="idle"] .svg-led-strip {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.device-stage[data-phase="open"] .svg-led-strip {
+  fill: #ffffff;
+}
+
+.device-stage[data-phase="stick"] .svg-led-strip {
+  fill: var(--teal);
+  animation: ledFlash 0.9s ease-in-out 2;
+}
+
+.device-stage[data-phase="preheat"] .svg-led-strip,
+.device-stage[data-phase="heating"] .svg-led-strip {
+  fill: #ff9500;
+  animation: ledBreathe 1.4s ease-in-out infinite;
+}
+
+.device-stage[data-phase="charging"] .svg-led-strip {
+  fill: #34c759;
+  animation: ledBreathe 2.1s ease-in-out infinite;
+}
+
+@keyframes ledBreathe {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 1; }
+}
+
+@keyframes ledFlash {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* Charging Cable Visual */
+.svg-charging-cable {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s ease, transform 0.42s var(--ease-spring);
+}
+
+.device-stage[data-phase="charging"] .svg-charging-cable {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.charge-pulse-dot {
+  animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Progress Bar */
+.heat-progress-wrap,
+.write-progress-wrap {
+  margin: 4px 0 12px;
+}
+
+.heat-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-progress-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.apple-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #ff9500, #ff5e00);
+  transition: width 0.35s var(--ease-spring);
+}
+
+.apple-progress-fill.is-blue {
+  background: var(--blue);
+}
+
+/* Demo State Simulator Segmented Control */
+.demo-sim-wrap {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--separator);
+}
+
+.demo-sim-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.segmented-control {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-tertiary);
+  gap: 2px;
+}
+
+.seg-btn {
+  height: 32px;
+  border-radius: 8.5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  transition: background 0.22s var(--ease-spring), color 0.22s, box-shadow 0.22s;
+}
+
+.seg-btn.is-active {
+  background: var(--bg-elevated);
+  color: var(--label-primary);
+  font-weight: 600;
+  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+}
+
+/* ==================== Integrated Apple Battery Strip inside Hero Card ==================== */
+.hero-battery-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-top: 4px;
+  border-radius: 16px;
+  background: var(--bg-grouped);
+}
+
+.hero-batt-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-ring-box {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.mini-ring-svg {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg);
+}
+
+.mini-ring-track {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 4.5;
+}
+
+.mini-ring-fill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 113.1;
+  stroke-dashoffset: 18;
+  transition: stroke-dashoffset 0.6s var(--ease-spring), stroke 0.3s;
+}
+
+.mini-bolt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+}
+
+.mini-bolt svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hero-batt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hero-batt-main {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-batt-pct {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-batt-unit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label-secondary);
+}
+
+.hero-batt-sep {
+  margin: 0 3px;
+  color: var(--label-tertiary);
+}
+
+.hero-batt-status {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-batt-sub {
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.mini-action-btn {
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.16s var(--ease-spring), background 0.2s;
+}
+
+.mini-action-btn.is-active {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.mini-action-btn:active {
+  transform: scale(0.94);
+}
+
+/* ==================== 4 Heating Modes Single Row (Apple Compact Tiles) ==================== */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mode-tile {
+  position: relative;
+  text-align: center;
+  padding: 12px 6px 11px;
+  border-radius: 15px;
+  background: var(--bg-grouped);
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 78px;
+  transition: transform 0.2s var(--ease-spring), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.mode-tile:active {
+  transform: scale(0.95);
+}
+
+.mode-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  color: var(--label-secondary);
+  transition: background 0.25s, color 0.25s;
+}
+
+.mode-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mode-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.mode-tile.is-selected {
+  background: var(--bg-card);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.mode-tile[data-accent="blue"].is-selected { border-color: var(--blue); }
+.mode-tile[data-accent="blue"].is-selected .mode-icon { background: var(--blue); color: #fff; }
+.mode-tile[data-accent="blue"].is-selected .mode-name { color: var(--blue); }
+
+.mode-tile[data-accent="teal"].is-selected { border-color: var(--teal); }
+.mode-tile[data-accent="teal"].is-selected .mode-icon { background: var(--teal); color: #fff; }
+.mode-tile[data-accent="teal"].is-selected .mode-name { color: var(--teal); }
+
+.mode-tile[data-accent="orange"].is-selected { border-color: var(--orange); }
+.mode-tile[data-accent="orange"].is-selected .mode-icon { background: var(--orange); color: #fff; }
+.mode-tile[data-accent="orange"].is-selected .mode-name { color: var(--orange); }
+
+.mode-tile[data-accent="green"].is-selected { border-color: var(--green); }
+.mode-tile[data-accent="green"].is-selected .mode-icon { background: var(--green); color: #fff; }
+.mode-tile[data-accent="green"].is-selected .mode-name { color: var(--green); }
+
+/* ==================== 7-Day Usage Bar Chart (Apple Health Style) ==================== */
+.today-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 8px;
+  height: 128px;
+  padding-top: 16px;
+}
+
+.week-chart.is-tall {
+  height: 168px;
+}
+
+.bar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0;
+}
+
+.bar-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 28px;
+  flex: 1;
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 8px;
+  background: rgba(0, 122, 255, 0.36);
+  transition: height 0.55s var(--ease-spring), background 0.2s;
+}
+
+.bar-col.is-today .bar-fill,
+.bar-col.is-picked .bar-fill {
+  background: var(--blue);
+}
+
+.bar-col.is-today .bar-count,
+.bar-col.is-today .bar-day {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.bar-day {
+  font-size: 11px;
+  color: var(--label-secondary);
+}
+
+/* ==================== Stats Tab ==================== */
+.stat-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-kpi {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.kpi-num {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-unit {
+  font-size: 11px;
+  color: var(--label-tertiary);
+}
+
+/* ==================== Settings Tab & Shell Color Picker ==================== */
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-row-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.color-mini-preview {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--shell-light), var(--shell-mid), var(--shell-dark));
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.color-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.swatch-btn {
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: var(--bg-grouped);
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s var(--ease-spring), border-color 0.2s, background 0.2s;
+}
+
+.swatch-btn:active {
+  transform: scale(0.96);
+}
+
+.swatch-btn.is-selected {
+  background: var(--bg-card);
+  border-color: var(--blue);
+  box-shadow: 0 2px 10px rgba(0, 122, 255, 0.12);
+}
+
+.swatch-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.swatch-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-primary);
+}
+
+/* Apple Inset Grouped List */
+.list-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.list-section-header {
+  padding: 14px 18px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-secondary);
+}
+
+.inset-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-row-btn,
+.list-row-static {
+  min-height: 48px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  border-top: 0.5px solid var(--separator);
+}
+
+.inset-list > :first-child {
+  border-top: none;
+}
+
+.list-row-btn {
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.list-row-btn:active {
+  background: var(--bg-tertiary);
+}
+
+.list-row-btn.is-destructive {
+  color: var(--red);
+}
+
+.chevron {
+  font-size: 20px;
+  color: var(--label-tertiary);
+  line-height: 1;
+}
+
+.list-val {
+  font-size: 14px;
+  color: var(--label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== Bottom iOS Tab Bar ==================== */
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: var(--bg-tabbar);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-top: 0.5px solid var(--separator);
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tab-item {
+  flex: 1;
+  max-width: 160px;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--label-secondary);
+  font-size: 10.5px;
+  font-weight: 500;
+  transition: color 0.2s, transform 0.15s var(--ease-spring);
+}
+
+.tab-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tab-item.is-active {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.tab-item:active {
+  transform: scale(0.94);
+}
+
+/* ==================== Apple Sheets (Onboarding + Custom Curve) ==================== */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  animation: fadeBackdrop 0.28s ease;
+}
+
+@media (min-width: 640px) {
+  .sheet-backdrop {
+    align-items: center;
+  }
+}
+
+@keyframes fadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.apple-sheet {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-card);
+  border-radius: 30px;
+  padding: 12px 22px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-sheet);
+  animation: sheetRise 0.42s var(--ease-spring);
+}
+
+@keyframes sheetRise {
+  from { opacity: 0; transform: translateY(36px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sheet-grabber {
+  width: 38px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--label-tertiary);
+  margin: 0 auto 14px;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sheet-close-btn {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 4px 6px;
+}
+
+/* Onboarding Visual Animations */
+.ob-stage {
+  position: relative;
+  height: 200px;
+  border-radius: 20px;
+  background: var(--bg-grouped);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.ob-visual {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.ob-visual.is-active {
+  display: flex;
+  animation: viewFadeIn 0.35s var(--ease-spring);
+}
+
+.ob-bt-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bt-ring {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  opacity: 0;
+  animation: btPulseWave 2.4s ease-out infinite;
+}
+
+.bt-ring.r2 { animation-delay: 0.8s; }
+.bt-ring.r3 { animation-delay: 1.6s; }
+
+@keyframes btPulseWave {
+  0% { transform: scale(0.7); opacity: 0.65; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.ob-aura-svg {
+  position: relative;
+  z-index: 2;
+  width: 136px;
+  height: 170px;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.16));
+}
+
+.ob-blue-led {
+  animation: ledSlowBlue 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(0, 122, 255, 0.9));
+}
+
+@keyframes ledSlowBlue {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* Mock iOS Bluetooth Picker */
+.mock-picker-card {
+  position: relative;
+  width: 248px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.mock-picker-head {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.mock-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.mock-picker-item.is-selected {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.mock-bt-icon {
+  font-size: 14px;
+}
+
+.mock-dev-name {
+  flex: 1;
+}
+
+.mock-signal {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.mock-tap-cursor {
+  position: absolute;
+  right: 72px;
+  top: 50px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 122, 255, 0.28);
+  border: 2px solid var(--blue);
+  animation: mockTap 1.8s var(--ease-spring) infinite;
+}
+
+@keyframes mockTap {
+  0%, 100% { transform: scale(1.15); opacity: 0.4; }
+  45% { transform: scale(0.8); opacity: 1; }
+  70% { transform: scale(1.3); opacity: 0; }
+}
+
+/* Onboarding Success Checkmark */
+.ob-success-circle {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(52, 199, 89, 0.36);
+  animation: popIn 0.45s var(--ease-bounce);
+}
+
+.ob-success-circle svg {
+  width: 44px;
+  height: 44px;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.ob-copy {
+  text-align: center;
+  padding: 0 6px;
+}
+
+.ob-step-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.ob-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ob-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--label-secondary);
+}
+
+.ob-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.ob-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--label-tertiary);
+  transition: width 0.25s var(--ease-spring), background 0.25s;
+}
+
+.ob-dot.is-active {
+  width: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--blue);
+}
+
+.ob-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.apple-primary-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.16s var(--ease-spring), opacity 0.16s;
+}
+
+.apple-secondary-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.16s var(--ease-spring);
+}
+
+.apple-text-btn {
+  height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--label-secondary);
+}
+
+.apple-primary-btn:active,
+.apple-secondary-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* Custom Curve Sheet */
+.curve-canvas-box {
+  background: var(--bg-grouped);
+  border-radius: 16px;
+  padding: 12px 12px 10px;
+  margin-bottom: 16px;
+}
+
+#curve-canvas {
+  width: 100%;
+  height: 132px;
+  display: block;
+}
+
+.curve-caption {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--label-secondary);
+}
+
+.tabular-val {
+  color: var(--label-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  outline: none;
+}
+
+.apple-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tertiary);
+}
+
+.apple-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== Apple Floating Toast ==================== */
+.apple-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  z-index: 120;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(28, 28, 30, 0.9);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s, transform 0.28s var(--ease-spring);
+  white-space: nowrap;
+}
+
+.apple-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
