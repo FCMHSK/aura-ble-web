@@ -214,6 +214,18 @@ function applyStaticTranslations() {
   });
   const replaySpan = document.querySelector('#btn-replay-onboarding span');
   if (replaySpan) replaySpan.textContent = s.replayGuide;
+  const discLabel = $('settings-disclaimer-label');
+  if (discLabel) discLabel.textContent = s.disclaimerRow;
+  const footerText = $('footer-disclaimer-text');
+  if (footerText) footerText.textContent = s.footerNotice;
+  const footerLink = $('btn-footer-disclaimer');
+  if (footerLink) footerLink.textContent = s.footerLink;
+  $('disclaimer-sheet-title').textContent = s.disclaimerTitle;
+  $('btn-close-disclaimer').textContent = s.disclaimerDone;
+  $('btn-ok-disclaimer').textContent = s.disclaimerAck;
+  $('disclaimer-body').innerHTML = s.disclaimerItems
+    .map((item) => `<div class="disclaimer-item"><strong>${item.title}</strong><span>${item.text}</span></div>`)
+    .join('');
   const resetSpan = document.querySelector('#btn-reset-usage span');
   if (resetSpan) resetSpan.textContent = s.resetUsage;
   const infoHdr = document.querySelector('#view-settings .list-section-header');
@@ -1158,6 +1170,15 @@ function wireEvents() {
     btn.addEventListener('click', () => setLanguage(btn.dataset.langVal));
   });
   $('btn-replay-onboarding').addEventListener('click', openOnboarding);
+  const openDisclaimer = () => $('disclaimer-sheet-overlay').classList.remove('is-hidden');
+  const closeDisclaimer = () => $('disclaimer-sheet-overlay').classList.add('is-hidden');
+  $('btn-open-disclaimer').addEventListener('click', openDisclaimer);
+  $('btn-footer-disclaimer').addEventListener('click', openDisclaimer);
+  $('btn-close-disclaimer').addEventListener('click', closeDisclaimer);
+  $('btn-ok-disclaimer').addEventListener('click', closeDisclaimer);
+  $('disclaimer-sheet-overlay').addEventListener('click', (e) => {
+    if (e.target === $('disclaimer-sheet-overlay')) closeDisclaimer();
+  });
   $('btn-toggle-demo').addEventListener('click', () => {
     if (uiState.isDemo) {
       triggerBleConnect();
