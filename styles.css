@@ -1842,6 +1842,56 @@ button {
 }
 
 /* ==================== Apple Floating Toast ==================== */
+.legal-footer {
+  text-align: center;
+  padding: 6px 14px 4px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--label-tertiary);
+}
+
+.legal-footer p {
+  margin: 0 0 4px;
+}
+
+.legal-footer-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue);
+  padding: 2px 6px;
+}
+
+.disclaimer-sheet {
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.disclaimer-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--label-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.disclaimer-item {
+  background: var(--bg-grouped);
+  border-radius: 13px;
+  padding: 11px 13px;
+}
+
+.disclaimer-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--label-primary);
+  margin-bottom: 3px;
+}
+
 .apple-toast {
   position: fixed;
   left: 50%;
