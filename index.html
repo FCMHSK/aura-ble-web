@@ -297,6 +297,10 @@
             <span id="toggle-demo-label">切换到真实蓝牙连接</span>
             <span class="chevron">›</span>
           </button>
+          <button class="list-row-btn" id="btn-open-disclaimer" type="button">
+            <span id="settings-disclaimer-label">关于与免责声明</span>
+            <span class="chevron">›</span>
+          </button>
           <button class="list-row-btn is-destructive" id="btn-reset-usage" type="button">
             <span>清空本地使用统计</span>
             <span class="chevron">›</span>
@@ -322,6 +326,11 @@
           </div>
         </div>
       </article>
+
+      <footer class="legal-footer">
+        <p id="footer-disclaimer-text">非官方个人学习项目，与 JT / Ploom 无任何关联 · 本工具按「现状」提供，风险自负。</p>
+        <button class="legal-footer-link" id="btn-footer-disclaimer" type="button">查看完整免责声明</button>
+      </footer>
     </section>
   </main>
 
@@ -462,6 +471,19 @@
       </div>
 
       <button class="apple-primary-btn" id="btn-apply-custom" type="button">应用自定义曲线</button>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL DISCLAIMER APPLE SHEET ==================== -->
+  <div class="sheet-backdrop is-hidden" id="disclaimer-sheet-overlay" aria-modal="true" role="dialog" aria-labelledby="disclaimer-sheet-title">
+    <div class="apple-sheet disclaimer-sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="disclaimer-sheet-title">免责声明与法律说明</h2>
+        <button class="sheet-close-btn" id="btn-close-disclaimer" type="button">完成</button>
+      </div>
+      <div class="disclaimer-body" id="disclaimer-body"></div>
+      <button class="apple-primary-btn" id="btn-ok-disclaimer" type="button">我已知晓</button>
     </div>
   </div>
 
