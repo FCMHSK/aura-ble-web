@@ -845,10 +845,9 @@ function setDemoPhase(nextPhase) {
   const prevPhase = uiState.demoSim.phase;
   setDemoButtonActive(nextPhase);
 
-  // Ensure smooth choreographed animation into "heating" from ANY of the other 4 states
+  // 1. Choreographed transition INTO "heating" from any of the other 4 states
   if (nextPhase === 'heating' && prevPhase !== 'heating') {
     if (prevPhase === 'stick') {
-      // Stick already seated -> cleanly slide device right & reveal left heating ring
       $('hd-aura-rig')?.classList.remove('is-seating');
       uiState.demoSim.phase = 'heating';
       startHeatingSimulation();
@@ -857,7 +856,6 @@ function setDemoPhase(nextPhase) {
     }
 
     if (prevPhase === 'open') {
-      // Beat 1: Insert stick with ripple FX -> Beat 2: Slide right & ignite heating ring
       uiState.demoSim.phase = 'stick';
       renderAll();
       triggerStickInsertionFX();
@@ -867,12 +865,12 @@ function setDemoPhase(nextPhase) {
           uiState.demoSim.phase = 'heating';
           startHeatingSimulation();
           renderAll();
-        }, 480)
+        }, 500)
       );
       return;
     }
 
-    // From 'idle' or 'charging': Beat 1 Open lid -> Beat 2 Insert stick -> Beat 3 Slide right & heat
+    // From 'idle' or 'charging': Open lid -> Insert stick -> Slide right & heat
     uiState.demoSim.phase = 'open';
     renderAll();
     uiState.simSeqTimers.push(
@@ -880,7 +878,7 @@ function setDemoPhase(nextPhase) {
         uiState.demoSim.phase = 'stick';
         renderAll();
         triggerStickInsertionFX();
-      }, 220)
+      }, 360)
     );
     uiState.simSeqTimers.push(
       setTimeout(() => {
@@ -888,12 +886,67 @@ function setDemoPhase(nextPhase) {
         uiState.demoSim.phase = 'heating';
         startHeatingSimulation();
         renderAll();
-      }, 720)
+      }, 880)
     );
     return;
   }
 
-  // Smoothly open lid first if jumping directly from idle/charging to stick
+  // 2. Choreographed transition INTO "charging" — always close the lid smoothly first!
+  if (nextPhase === 'charging' && prevPhase !== 'charging') {
+    if (prevPhase === 'idle') {
+      uiState.demoSim.phase = 'charging';
+      renderAll();
+      showToast(t().toastCharging);
+      return;
+    }
+
+    if (prevPhase === 'open') {
+      // Beat 1: Close lid -> Beat 2: Plug in charger
+      uiState.demoSim.phase = 'idle';
+      renderAll();
+      uiState.simSeqTimers.push(
+        setTimeout(() => {
+          uiState.demoSim.phase = 'charging';
+          renderAll();
+          showToast(t().toastCharging);
+        }, 420)
+      );
+      return;
+    }
+
+    // From 'stick' or 'heating': Retract stick & re-center -> Close lid -> Plug in charger
+    uiState.demoSim.phase = 'open';
+    renderAll();
+    uiState.simSeqTimers.push(
+      setTimeout(() => {
+        uiState.demoSim.phase = 'idle';
+        renderAll();
+      }, 360)
+    );
+    uiState.simSeqTimers.push(
+      setTimeout(() => {
+        uiState.demoSim.phase = 'charging';
+        renderAll();
+        showToast(t().toastCharging);
+      }, 780)
+    );
+    return;
+  }
+
+  // 3. Choreographed transition INTO "idle" (close): retract stick first if present
+  if (nextPhase === 'idle' && (prevPhase === 'stick' || prevPhase === 'heating')) {
+    uiState.demoSim.phase = 'open';
+    renderAll();
+    uiState.simSeqTimers.push(
+      setTimeout(() => {
+        uiState.demoSim.phase = 'idle';
+        renderAll();
+      }, 340)
+    );
+    return;
+  }
+
+  // 4. Smoothly open lid first if jumping directly from idle/charging to stick
   if (nextPhase === 'stick' && (prevPhase === 'idle' || prevPhase === 'charging')) {
     uiState.demoSim.phase = 'open';
     renderAll();
@@ -903,7 +956,7 @@ function setDemoPhase(nextPhase) {
         renderAll();
         triggerStickInsertionFX();
         showToast(t().toastStickIn);
-      }, 200)
+      }, 360)
     );
     return;
   }
