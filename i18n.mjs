@@ -21,7 +21,7 @@ export const I18N = {
 
     // Home
     homeTitle: '我的设备',
-    homeSubtitle: 'Ploom AURA · 随时掌控加热体验',
+    homeSubtitle: '非官方 · 本地 Web Bluetooth 兼容性测试工具',
     phaseIdle: '合盖待机',
     phaseOpen: '已开盖 · 等待插入烟弹',
     phaseStick: '烟弹已插入 · 准备加热',
@@ -196,12 +196,12 @@ export const I18N = {
     disclaimerTitle: '免责声明与法律说明',
     disclaimerDone: '完成',
     disclaimerAck: '我已知晓',
-    footerNotice: '非官方个人学习项目，与 JT / Ploom 无任何关联 · 本工具按「现状」提供，风险自负。',
+    footerNotice: '非官方、免费、无广告、不接受打赏 · 与相关品牌无任何关联 · 按「现状」提供，风险自负。',
     footerLink: '查看完整免责声明',
     disclaimerItems: [
       {
-        title: '1. 非官方与无关联声明',
-        text: '本项目为非官方、非商业的个人学习与技术交流项目，与 Japan Tobacco Inc. (JT / JTI) 或 Ploom 没有任何关联、合作、授权或背书关系。',
+        title: '1. 非官方、非商用与无关联声明',
+        text: '本项目为完全免费、非商业、无广告、不接受打赏或赞助的个人学习与技术交流项目，不销售任何产品，与 Japan Tobacco Inc. (JT / JTI) 或 Ploom 没有任何关联、合作、授权或背书关系。',
       },
       {
         title: '2. 商标归属说明',
@@ -240,7 +240,7 @@ export const I18N = {
 
     // Home
     homeTitle: 'My Device',
-    homeSubtitle: 'Ploom AURA · Precision heating at your fingertips',
+    homeSubtitle: 'Unofficial · Local Web Bluetooth compatibility tool',
     phaseIdle: 'Closed · Standby',
     phaseOpen: 'Open · Ready for stick',
     phaseStick: 'Stick inserted · Ready to heat',
@@ -415,12 +415,12 @@ export const I18N = {
     disclaimerTitle: 'Disclaimer & Legal Notice',
     disclaimerDone: 'Done',
     disclaimerAck: 'I Understand',
-    footerNotice: 'Unofficial personal study project. Not affiliated with JT / Ploom. Provided "AS IS" at your own risk.',
+    footerNotice: 'Unofficial, free, ad-free & no donations. Not affiliated with any brand. Provided "AS IS".',
     footerLink: 'Read Full Disclaimer',
     disclaimerItems: [
       {
-        title: '1. Non-Affiliation Notice',
-        text: 'This is an unofficial, non-commercial personal study project. It is not affiliated with, endorsed by, sponsored by, or connected with Japan Tobacco Inc. (JT / JTI) or Ploom.',
+        title: '1. Unofficial, Non-Commercial Notice',
+        text: 'This is a completely free, non-commercial, ad-free personal study project that accepts no donations, tips, or sponsorships and sells no products. It is not affiliated with, endorsed by, or connected with Japan Tobacco Inc. (JT / JTI) or Ploom.',
       },
       {
         title: '2. Trademarks',
@@ -459,7 +459,7 @@ export const I18N = {
 
     // Home
     homeTitle: 'マイデバイス',
-    homeSubtitle: 'Ploom AURA · 快適な加熱体験をスマートに管理',
+    homeSubtitle: '非公式 · ローカル Web Bluetooth 互換性テストツール',
     phaseIdle: '閉じて待機中',
     phaseOpen: 'カバー開 · スティック待機',
     phaseStick: '挿入完了 · 加熱準備OK',
@@ -634,12 +634,12 @@ export const I18N = {
     disclaimerTitle: '免責事項・法的表記',
     disclaimerDone: '完了',
     disclaimerAck: '理解しました',
-    footerNotice: '非公式の個人学習プロジェクトであり、JT / Ploom とは無関係です。無保証・自己責任でご利用ください。',
+    footerNotice: '非公式・完全無料・広告なし・寄付受付なし。関連ブランドとは無関係です。無保証・自己責任でご利用ください。',
     footerLink: '免責事項の全文を見る',
     disclaimerItems: [
       {
-        title: '1. 非公式・無関係に関する声明',
-        text: '本プロジェクトは非公式・非商用の個人学習および技術交流目的であり、Japan Tobacco Inc.（JT / JTI）または Ploom とは一切関係・提携・承認・後援関係にありません。',
+        title: '1. 非公式・非商用・無関係に関する声明',
+        text: '本プロジェクトは完全無料・非商用・広告なし・寄付や支援を受け付けない個人学習および技術交流目的であり、製品販売は一切行いません。Japan Tobacco Inc.（JT / JTI）または Ploom とは一切関係・提携・承認・後援関係にありません。',
       },
       {
         title: '2. 商標について',
