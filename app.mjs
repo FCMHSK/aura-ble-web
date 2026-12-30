@@ -25,12 +25,7 @@ const SHELL_FINISHES = [
     light: '#E7E7EC',
     mid: '#C4C4CC',
     dark: '#93939D',
-    shadow: '#6E6E78',
-    frontLight: '#D8D8E0',
-    frontHighlight: '#F9F9FC',
-    lidLight: '#DCDCE2',
-    lidDark: '#AEAEB8',
-    ink: '#2C2C2E',
+    filter: 'none',
   },
   {
     id: 'midnight',
@@ -38,12 +33,7 @@ const SHELL_FINISHES = [
     light: '#4C4C52',
     mid: '#2E2E33',
     dark: '#19191C',
-    shadow: '#0D0D0F',
-    frontLight: '#3D3D42',
-    frontHighlight: '#686870',
-    lidLight: '#3E3E44',
-    lidDark: '#1E1E22',
-    ink: '#E5E5EA',
+    filter: 'brightness(0.42) contrast(1.22)',
   },
   {
     id: 'desert',
@@ -51,12 +41,7 @@ const SHELL_FINISHES = [
     light: '#EFE1CC',
     mid: '#D4BC9C',
     dark: '#A88E6E',
-    shadow: '#7D674C',
-    frontLight: '#E3D0B4',
-    frontHighlight: '#FAF2E6',
-    lidLight: '#E5D5BC',
-    lidDark: '#BFA584',
-    ink: '#4A3A26',
+    filter: 'sepia(0.55) saturate(1.15) brightness(1.02) hue-rotate(-6deg)',
   },
   {
     id: 'sierra',
@@ -64,12 +49,7 @@ const SHELL_FINISHES = [
     light: '#BBD0E4',
     mid: '#87A9CA',
     dark: '#587899',
-    shadow: '#3A546E',
-    frontLight: '#A4C0DB',
-    frontHighlight: '#DCE9F5',
-    lidLight: '#AAC2DA',
-    lidDark: '#6E91B5',
-    ink: '#1C3045',
+    filter: 'sepia(0.42) hue-rotate(175deg) saturate(1.45) brightness(0.96)',
   },
   {
     id: 'alpine',
@@ -77,12 +57,7 @@ const SHELL_FINISHES = [
     light: '#B5C7B7',
     mid: '#7E9982',
     dark: '#506954',
-    shadow: '#354838',
-    frontLight: '#9CB59F',
-    frontHighlight: '#D6E3D7',
-    lidLight: '#A2B8A5',
-    lidDark: '#66826A',
-    ink: '#1D2E20',
+    filter: 'sepia(0.42) hue-rotate(82deg) saturate(1.1) brightness(0.93)',
   },
   {
     id: 'starlight-pink',
@@ -90,12 +65,7 @@ const SHELL_FINISHES = [
     light: '#F4DDE2',
     mid: '#DEBAC3',
     dark: '#B58D97',
-    shadow: '#8A6670',
-    frontLight: '#EACAD2',
-    frontHighlight: '#FCF0F3',
-    lidLight: '#ECD0D7',
-    lidDark: '#C9A1AB',
-    ink: '#4A2B33',
+    filter: 'sepia(0.38) hue-rotate(308deg) saturate(1.25) brightness(1.02)',
   },
 ];
 
@@ -238,12 +208,7 @@ function applyShellFinish(colorId) {
   root.setProperty('--shell-light', finish.light);
   root.setProperty('--shell-mid', finish.mid);
   root.setProperty('--shell-dark', finish.dark);
-  root.setProperty('--shell-shadow', finish.shadow);
-  root.setProperty('--front-light', finish.frontLight);
-  root.setProperty('--front-highlight', finish.frontHighlight);
-  root.setProperty('--lid-light', finish.lidLight);
-  root.setProperty('--lid-dark', finish.lidDark);
-  root.setProperty('--shell-ink', finish.ink);
+  root.setProperty('--shell-filter', finish.filter);
 
   $('selected-color-label').textContent = `当前：${finish.name}`;
   document.querySelectorAll('.swatch-btn').forEach((btn) => {
@@ -347,9 +312,15 @@ function startHeatingSimulation() {
 function triggerStickInsertionFX() {
   const fx = $('insert-fx');
   fx.classList.remove('is-bursting');
-  // Force reflow to restart animation cleanly
   void fx.offsetWidth;
   fx.classList.add('is-bursting');
+
+  const rig = $('hd-aura-rig');
+  if (rig) {
+    rig.classList.remove('is-seating');
+    void rig.offsetWidth;
+    rig.classList.add('is-seating');
+  }
 }
 
 /* ==================== Core Snapshot & UI Rendering ==================== */
