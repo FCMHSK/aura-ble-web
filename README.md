@@ -1,14 +1,14 @@
-# Ploom AURA Web Controller (Unofficial · Personal Study Project)
+# AURA BLE Web (Unofficial · Compatibility Test Tool)
 
 > **⚠️ IMPORTANT DISCLAIMER / 重要免责声明**
 >
-> **中文**：本项目为**非官方、非商业、个人学习与技术交流项目**，与 **Japan Tobacco Inc. (JT / JTI)** 或 **Ploom** 没有任何关联、合作、背书或授权关系。所有代码按“现状（AS IS）”提供，不附带任何明示或暗示的担保。使用本工具连接设备或修改加热曲线可能影响设备行为、缩短硬件寿命或导致原厂保修失效，一切风险由使用者自行承担。
+> **中文**：本项目为**非官方、完全免费、非商业、无广告、不接受打赏或赞助**的个人学习与 Web Bluetooth 兼容性测试项目，不销售任何产品，与 **Japan Tobacco Inc. (JT / JTI)** 或相关品牌没有任何关联、合作、背书或授权关系。所有代码按“现状（AS IS）”提供，不附带任何明示或暗示的担保；一切使用风险由使用者自行承担。
 >
-> **English**: This is an **unofficial, non-commercial, personal educational project**. It is **NOT affiliated with, endorsed by, sponsored by, or connected with** Japan Tobacco Inc. (JT / JTI) or Ploom. All software is provided **"AS IS"** without warranty of any kind. Users assume all risk associated with connecting hardware or writing custom heating profiles, which may void manufacturer warranties.
+> **English**: This is an **unofficial, completely free, non-commercial, ad-free personal educational & Web Bluetooth compatibility testing project** that accepts **no donations, tips, or sponsorships** and sells no products. It is **NOT affiliated with, endorsed by, sponsored by, or connected with** Japan Tobacco Inc. (JT / JTI) or any related brand. Provided **"AS IS"** without warranty of any kind.
 
 ---
 
-一个遵循 **Apple Human Interface Guidelines (HIG)** 设计的轻量级纯静态 **Web Bluetooth** 网页演示应用，支持在 **iPhone (Bluefy)** 和 **macOS / Android (Chrome / Edge)** 上本地运行。
+一个遵循 **Apple Human Interface Guidelines (HIG)** 设计的轻量级纯静态 **Web Bluetooth** 兼容性测试网页，支持在 **iPhone (Bluefy)** 和 **macOS / Android (Chrome / Edge)** 上本地运行。
 
 ## 功能特性
 - **Apple 风格视觉与交互**：原生系统分组画布、毛玻璃导航栏与底部 Tab Bar、浅色/深色自动适配、弹簧过渡动效。
@@ -17,10 +17,10 @@
 - **核心功能一屏直控**：电量圆环集成于主卡片、震动找机、单行 5 选项加热模式（均衡 / 柔和 / 浓烈 / 省电 / 自定义曲线）、近 7 天使用统计。
 - **中 / 英 / 日三语切换**：右上角与「设置」页均可实时切换 **中文 / English / 日本語**。
 - **独立外观设置**：6 种机身外观配色收纳于「设置」页，保持首页干净聚焦。
-- **零服务器、纯本地运行**：无后端、无账号、无追踪、无数据上传，使用统计仅保存在本地 `localStorage`。
+- **零服务器、纯本地运行**：无后端、无账号、无追踪、无广告、无数据上传，使用统计仅保存在本地 `localStorage`。
 
 ## 使用方式
-- **iPhone / iPad**：使用 **Bluefy** 浏览器打开 `https://fcmhsk.github.io/my-ploom-web/`
+- **iPhone / iPad**：使用 **Bluefy** 浏览器打开 `https://fcmhsk.github.io/aura-ble-web/`
 - **Mac / Windows / Android**：使用 **Chrome** 或 **Edge** 打开同一网址。
 
 ---
