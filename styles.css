@@ -430,34 +430,113 @@ button {
   animation: pulseDot 1.6s ease-in-out infinite;
 }
 
-.hero-temp-readout {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
+.hero-mode-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tertiary);
+  color: var(--label-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Left-side Apple Watch-style Circular Heating Ring */
+.heat-ring-panel {
+  position: absolute;
+  z-index: 5;
+  left: calc(50% - 146px);
+  top: 50%;
+  width: 136px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-54%) translateX(-16px) scale(0.86);
+  transition: opacity 0.45s var(--ease-spring), transform 0.6s var(--ease-spring);
+}
+
+.device-stage[data-phase="preheat"] .heat-ring-panel,
+.device-stage[data-phase="heating"] .heat-ring-panel {
+  opacity: 1;
+  transform: translateY(-54%) translateX(0) scale(1);
+}
+
+.heat-ring-box {
+  position: relative;
+  width: 122px;
+  height: 122px;
+}
+
+.heat-ring-svg {
+  width: 122px;
+  height: 122px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 6px 16px rgba(255, 149, 0, 0.24));
+}
+
+.heat-ring-track {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 9;
+}
+
+.heat-ring-fill {
+  fill: none;
+  stroke: url(#heatRingGrad);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 339.29;
+  stroke-dashoffset: 339.29;
+  transition: stroke-dashoffset 0.55s var(--ease-spring);
+}
+
+.heat-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   font-variant-numeric: tabular-nums;
 }
 
-.temp-num {
-  font-size: 22px;
+.heat-ring-temp {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--orange);
+  letter-spacing: -0.025em;
+  color: var(--label-primary);
+  line-height: 1.05;
 }
 
-.temp-unit {
+.heat-ring-unit {
   font-size: 13px;
   font-weight: 600;
   color: var(--orange);
 }
 
-.timer-chip {
-  margin-left: 8px;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--orange-soft);
-  color: var(--orange);
+.heat-ring-timer {
+  margin-top: 3px;
   font-size: 12px;
   font-weight: 600;
+  color: var(--orange);
+}
+
+.heat-ring-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label-primary);
+  text-align: center;
+}
+
+.heat-ring-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==================== HD Photorealistic Ploom AURA Stage & Animations ==================== */
@@ -479,21 +558,28 @@ button {
   height: 296px;
   aspect-ratio: 560 / 1753;
   margin-bottom: -6px;
-  transition: transform 0.5s var(--ease-spring), margin-bottom 0.35s var(--ease-spring);
+  transform: translateX(0);
+  transition: transform 0.62s var(--ease-spring), margin-bottom 0.35s var(--ease-spring);
 }
 
 .device-stage[data-phase="charging"] .hd-aura-rig {
   margin-bottom: 10px;
 }
 
+/* Smoothly slide device to the right when heating to make room for the left heating ring */
 .device-stage[data-phase="preheat"] .hd-aura-rig,
 .device-stage[data-phase="heating"] .hd-aura-rig {
-  animation: auraFloat 3s ease-in-out infinite;
+  transform: translateX(68px);
 }
 
-@keyframes auraFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+.device-stage[data-phase="preheat"] .hd-floor-shadow,
+.device-stage[data-phase="heating"] .hd-floor-shadow {
+  transform: translateX(68px);
+}
+
+.device-stage[data-phase="preheat"] .ambient-glow,
+.device-stage[data-phase="heating"] .ambient-glow {
+  margin-left: -42px;
 }
 
 .hd-aura-rig.is-seating {
