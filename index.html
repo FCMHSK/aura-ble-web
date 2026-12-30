@@ -67,200 +67,52 @@
           </div>
         </div>
 
-        <!-- Animated Ploom AURA Interactive Visual Stage -->
+        <!-- Animated HD Photorealistic Ploom AURA Stage -->
         <div class="device-stage" id="device-stage" data-phase="idle" data-lid="closed" data-stick="none">
-          <!-- Ambient glow layers -->
+          <!-- Ambient Apple studio glow -->
           <div class="ambient-glow" aria-hidden="true"></div>
-          <div class="heat-waves" aria-hidden="true">
-            <span class="heat-wave w1"></span>
-            <span class="heat-wave w2"></span>
-            <span class="heat-wave w3"></span>
+
+          <!-- Precision-locked 560:1753 Ploom AURA HD Rig -->
+          <div class="hd-aura-rig" id="hd-aura-rig">
+            <!-- Rising thermal heat waves (visible during preheat/heating) -->
+            <div class="heat-waves" aria-hidden="true">
+              <span class="heat-wave w1"></span>
+              <span class="heat-wave w2"></span>
+              <span class="heat-wave w3"></span>
+            </div>
+
+            <!-- Photorealistic HD Tobacco Stick gliding into rear-right chamber -->
+            <div class="hd-stick-slot" aria-hidden="true">
+              <img class="hd-stick-img" src="./assets/stick.webp" alt="" />
+              <div class="hd-stick-ember"></div>
+            </div>
+
+            <!-- Stick insertion shockwave & sparkle particles aligned to chamber rim -->
+            <div class="insert-fx" id="insert-fx" aria-hidden="true">
+              <span class="insert-ring r1"></span>
+              <span class="insert-ring r2"></span>
+              <span class="insert-spark s1"></span>
+              <span class="insert-spark s2"></span>
+              <span class="insert-spark s3"></span>
+              <span class="insert-spark s4"></span>
+              <span class="insert-spark s5"></span>
+              <span class="insert-spark s6"></span>
+            </div>
+
+            <!-- Chamber inner thermal glow aligned to open chamber (62.7%, 13.5%) -->
+            <div class="hd-chamber-glow" aria-hidden="true"></div>
+
+            <!-- HD Studio Ploom AURA Poses (transparent RGBA, pixel-aligned) -->
+            <img class="hd-pose pose-closed" src="./assets/aura-closed.webp" alt="Ploom AURA 合盖" />
+            <img class="hd-pose pose-open" src="./assets/aura-open.webp" alt="Ploom AURA 开盖" />
+            <img class="hd-pose pose-charging" src="./assets/aura-charging.webp" alt="Ploom AURA 充电中" />
+
+            <!-- Precision Front Spine Vertical LED Overlay (26.5%, 30.75%) -->
+            <div class="hd-led-overlay" aria-hidden="true"></div>
           </div>
-          <!-- Stick insertion ripple & spark effect -->
-          <div class="insert-fx" id="insert-fx" aria-hidden="true">
-            <span class="insert-ring r1"></span>
-            <span class="insert-ring r2"></span>
-            <span class="insert-spark s1"></span>
-            <span class="insert-spark s2"></span>
-            <span class="insert-spark s3"></span>
-            <span class="insert-spark s4"></span>
-            <span class="insert-spark s5"></span>
-            <span class="insert-spark s6"></span>
-          </div>
 
-          <!-- Precision Ploom AURA 3/4 Sculpted Vector Model (exact tall slim proportions, angled crown slider, front spine LED) -->
-          <svg class="aura-svg" viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ploom AURA 真机实时动画">
-            <defs>
-              <!-- Main satin metallic right body gradient -->
-              <linearGradient id="auraBodyGrad" x1="94" y1="68" x2="162" y2="292" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--shell-light)" />
-                <stop offset="45%" stop-color="var(--shell-mid)" />
-                <stop offset="85%" stop-color="var(--shell-dark)" />
-                <stop offset="100%" stop-color="var(--shell-shadow)" />
-              </linearGradient>
-              <!-- Narrow glossy magnetic front spine gradient -->
-              <linearGradient id="auraFrontGrad" x1="62" y1="88" x2="104" y2="290" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--front-light)" />
-                <stop offset="32%" stop-color="var(--front-highlight)" />
-                <stop offset="72%" stop-color="var(--shell-mid)" />
-                <stop offset="100%" stop-color="var(--shell-dark)" />
-              </linearGradient>
-              <!-- Top sculpted crown rim gradient -->
-              <linearGradient id="auraCrownGrad" x1="66" y1="54" x2="156" y2="96" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--front-highlight)" />
-                <stop offset="52%" stop-color="var(--shell-light)" />
-                <stop offset="100%" stop-color="var(--shell-dark)" />
-              </linearGradient>
-              <!-- Sliding cap top & side gradients -->
-              <linearGradient id="auraSliderTop" x1="88" y1="52" x2="132" y2="74" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--front-highlight)" />
-                <stop offset="100%" stop-color="var(--shell-mid)" />
-              </linearGradient>
-              <linearGradient id="auraSliderSide" x1="88" y1="62" x2="134" y2="86" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--shell-light)" />
-                <stop offset="100%" stop-color="var(--shell-dark)" />
-              </linearGradient>
-              <!-- Chamber interior & recessed track -->
-              <linearGradient id="auraTrackGrad" x1="74" y1="68" x2="146" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#141519" />
-                <stop offset="50%" stop-color="#262830" />
-                <stop offset="100%" stop-color="#101114" />
-              </linearGradient>
-              <!-- Tobacco stick paper & metallic band -->
-              <linearGradient id="stickPaper" x1="112" y1="8" x2="134" y2="8" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#E5E5EA" />
-                <stop offset="38%" stop-color="#FFFFFF" />
-                <stop offset="100%" stop-color="#C7C7CC" />
-              </linearGradient>
-              <linearGradient id="stickBand" x1="112" y1="42" x2="134" y2="42" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#C59F66" />
-                <stop offset="48%" stop-color="#F5DFB0" />
-                <stop offset="100%" stop-color="#A68049" />
-              </linearGradient>
-              <!-- Warm heating glow -->
-              <radialGradient id="chamberHeatGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFB340" stop-opacity="1" />
-                <stop offset="45%" stop-color="#FF7A00" stop-opacity="0.72" />
-                <stop offset="100%" stop-color="#FF3B30" stop-opacity="0" />
-              </radialGradient>
-              <filter id="auraDropShadow" x="32" y="42" width="160" height="288" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000000" flood-opacity="0.2" />
-              </filter>
-              <filter id="ledGlow" x="56" y="100" width="44" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                <feGaussianBlur stdDeviation="4.5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <clipPath id="auraStickClip">
-                <rect x="92" y="0" width="60" height="76" />
-              </clipPath>
-            </defs>
-
-            <!-- Soft ground contact shadow -->
-            <ellipse class="device-floor-shadow" cx="110" cy="306" rx="42" ry="7.5" fill="rgba(0,0,0,0.14)" />
-
-            <!-- Bottom USB-C Charging Plug (authentic Ploom AURA bottom cable) -->
-            <g class="svg-charging-cable">
-              <rect x="98" y="294" width="22" height="19" rx="4.5" fill="#3A3A3D" stroke="rgba(255,255,255,0.14)" stroke-width="0.8" />
-              <circle cx="109" cy="303.5" r="4.5" fill="#2C2C2E" stroke="rgba(255,255,255,0.12)" stroke-width="0.7" />
-              <rect x="105.5" y="313" width="7" height="24" rx="3.5" fill="#48484A" />
-              <circle class="charge-pulse-dot" cx="109" cy="303.5" r="2" fill="#34C759" />
-            </g>
-
-            <!-- Animated Tobacco Stick sliding vertically into the rear-right chamber opening -->
-            <g class="svg-stick-group" clip-path="url(#auraStickClip)">
-              <rect x="112" y="8" width="20" height="72" rx="4" fill="url(#stickPaper)" />
-              <ellipse cx="122" cy="10" rx="10" ry="3" fill="#F5F5F7" stroke="rgba(0,0,0,0.08)" stroke-width="0.8" />
-              <ellipse cx="122" cy="10" rx="6" ry="1.6" fill="#E5E5EA" />
-              <rect x="112" y="40" width="20" height="4.5" fill="url(#stickBand)" />
-              <rect x="112" y="46" width="20" height="1.2" fill="rgba(0,0,0,0.1)" />
-              <rect class="stick-heat-core" x="112" y="54" width="20" height="22" fill="url(#chamberHeatGlow)" />
-            </g>
-
-            <!-- Main Ploom AURA Chassis (3/4 View) -->
-            <g filter="url(#auraDropShadow)">
-              <!-- Right wider matte-satin body shell -->
-              <path
-                d="M104 88 C110 79, 134 69, 152 67 C157 72, 159 80, 159 92 L152 268 C151 286, 132 299, 108 299 C104 299, 101 298, 99 296 L104 88 Z"
-                fill="url(#auraBodyGrad)"
-              />
-
-              <!-- Left narrow glossy curved magnetic front spine -->
-              <path
-                d="M65 89 C69 94, 84 97, 104 95 L103 288 C103 295, 99 299, 93 298 C79 296, 69 285, 68 269 L63 97 C63 93, 64 90, 65 89 Z"
-                fill="url(#auraFrontGrad)"
-              />
-
-              <!-- Subtle recessed vertical seam between glossy front panel and matte body -->
-              <path
-                d="M104 94 C103.5 162, 103 228, 103 288 C103 294, 99 298, 94 298"
-                stroke="rgba(0,0,0,0.34)"
-                stroke-width="1.4"
-                stroke-linecap="round"
-              />
-              <path
-                d="M105.4 95 C105 162, 104.5 228, 104.5 288"
-                stroke="rgba(255,255,255,0.28)"
-                stroke-width="0.9"
-                stroke-linecap="round"
-              />
-
-              <!-- Top sculpted angled crown bevel -->
-              <path
-                d="M65 88 C66 74, 84 58, 114 55 C138 53, 154 60, 156 70 C156 75, 149 78, 136 83 C118 90, 108 95, 101 96 C84 97, 68 94, 65 88 Z"
-                fill="url(#auraCrownGrad)"
-                stroke="rgba(255,255,255,0.36)"
-                stroke-width="1"
-              />
-
-              <!-- Recessed top slider channel + dark heating chamber opening at back-right -->
-              <path
-                d="M78 82 C80 71, 96 61, 118 59 C134 58, 143 62, 142 68 C140 73, 127 81, 106 87 C91 90, 77 88, 78 82 Z"
-                fill="url(#auraTrackGrad)"
-                stroke="rgba(255,255,255,0.16)"
-                stroke-width="0.9"
-              />
-
-              <!-- Rear-right heating chamber circular opening (revealed when slider moves forward-left) -->
-              <ellipse cx="122" cy="68" rx="13.5" ry="6.2" fill="#0B0C0E" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
-              <ellipse class="chamber-inner-glow" cx="122" cy="68" rx="12" ry="5.4" fill="url(#chamberHeatGlow)" />
-
-              <!-- Animated Sliding Cap: Closed = back-right (covering chamber), Open = slides forward-left -->
-              <g class="svg-lid-group">
-                <!-- Cap cylindrical skirt -->
-                <path
-                  d="M105 64 L105 74 C105 78.5, 114 81, 124 80 C133 79, 138 75.5, 138 71.5 L138 62 Z"
-                  fill="url(#auraSliderSide)"
-                />
-                <!-- Cap smooth curved top surface -->
-                <ellipse
-                  cx="121.5"
-                  cy="63"
-                  rx="16.5"
-                  ry="6.8"
-                  transform="rotate(-8 121.5 63)"
-                  fill="url(#auraSliderTop)"
-                  stroke="rgba(255,255,255,0.45)"
-                  stroke-width="0.9"
-                />
-              </g>
-
-              <!-- Front crown rim highlight lip -->
-              <path
-                d="M67 89 C76 94, 92 96, 105 94 C118 89, 138 79, 154 71"
-                stroke="rgba(0,0,0,0.28)"
-                stroke-width="1.3"
-                stroke-linecap="round"
-              />
-
-              <!-- Signature Ploom AURA Razor-Thin Vertical LED Strip on Front Spine -->
-              <g filter="url(#ledGlow)">
-                <rect class="svg-led-strip" x="75.5" y="114" width="3.8" height="36" rx="1.9" fill="var(--led-color)" />
-              </g>
-            </g>
-          </svg>
+          <!-- Soft studio contact floor shadow -->
+          <div class="hd-floor-shadow" aria-hidden="true"></div>
         </div>
 
         <!-- Live heating progress bar (visible during preheat/heating) -->
@@ -497,36 +349,10 @@
             <span class="bt-ring r2"></span>
             <span class="bt-ring r3"></span>
           </div>
-          <svg class="ob-aura-svg" viewBox="0 0 180 240" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="obAuraBodyGrad" x1="84" y1="44" x2="128" y2="210" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--shell-light)" />
-                <stop offset="50%" stop-color="var(--shell-mid)" />
-                <stop offset="100%" stop-color="var(--shell-dark)" />
-              </linearGradient>
-              <linearGradient id="obAuraFrontGrad" x1="52" y1="54" x2="84" y2="208" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--front-light)" />
-                <stop offset="35%" stop-color="var(--front-highlight)" />
-                <stop offset="100%" stop-color="var(--shell-dark)" />
-              </linearGradient>
-              <linearGradient id="obAuraCrownGrad" x1="54" y1="28" x2="124" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--front-highlight)" />
-                <stop offset="60%" stop-color="var(--shell-light)" />
-                <stop offset="100%" stop-color="var(--shell-dark)" />
-              </linearGradient>
-              <linearGradient id="obAuraSliderTop" x1="85" y1="28" x2="110" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--front-highlight)" />
-                <stop offset="100%" stop-color="var(--shell-mid)" />
-              </linearGradient>
-            </defs>
-            <!-- Slim Ploom AURA 3/4 silhouette for Onboarding Step 1 -->
-            <path d="M84 52 C89 45, 108 38, 121 36 C125 40, 126 46, 126 55 L121 190 C120 204, 106 213, 88 213 C84 213, 82 212, 80 210 L84 52 Z" fill="url(#obAuraBodyGrad)" />
-            <path d="M54 53 C57 57, 69 59, 84 58 L83 205 C83 210, 80 213, 75 212 C64 210, 57 202, 56 190 L52 59 C52 56, 53 54, 54 53 Z" fill="url(#obAuraFrontGrad)" />
-            <path d="M84 57 C83.5 110, 83 160, 83 205" stroke="rgba(0,0,0,0.3)" stroke-width="1.2" />
-            <path d="M54 52 C55 41, 69 29, 92 27 C110 25, 123 31, 124 38 C124 42, 118 45, 108 49 C95 54, 87 58, 82 58 C69 59, 56 57, 54 52 Z" fill="url(#obAuraCrownGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="0.9" />
-            <ellipse cx="97" cy="34" rx="12" ry="5" transform="rotate(-8 97 34)" fill="url(#obAuraSliderTop)" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
-            <rect class="ob-blue-led" x="62" y="74" width="3.6" height="32" rx="1.8" fill="#007AFF" />
-          </svg>
+          <div class="ob-hd-rig">
+            <img class="ob-hd-img" src="./assets/aura-closed.webp" alt="Ploom AURA" />
+            <div class="ob-hd-blue-led" aria-hidden="true"></div>
+          </div>
         </div>
 
         <!-- Step 1: Browser / Bluefy Picker Tap Animation -->
