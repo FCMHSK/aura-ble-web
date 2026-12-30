@@ -61,10 +61,7 @@
             <span class="status-led" id="hero-phase-led"></span>
             <span id="hero-phase-label">合盖待机</span>
           </div>
-          <div class="hero-temp-readout is-hidden" id="hero-temp-readout">
-            <span class="temp-num" id="hero-temp-num">280</span><span class="temp-unit">°C</span>
-            <span class="timer-chip" id="hero-timer-chip">04:30</span>
-          </div>
+          <div class="hero-mode-chip" id="hero-mode-chip">均衡模式</div>
         </div>
 
         <!-- Animated HD Photorealistic Ploom AURA Stage -->
@@ -72,7 +69,32 @@
           <!-- Ambient Apple studio glow -->
           <div class="ambient-glow" aria-hidden="true"></div>
 
-          <!-- Precision-locked 560:1753 Ploom AURA HD Rig -->
+          <!-- Left-side Apple Watch-style Circular Heating Ring (springs in when heating) -->
+          <div class="heat-ring-panel" id="heat-ring-panel" aria-live="polite">
+            <div class="heat-ring-box">
+              <svg class="heat-ring-svg" viewBox="0 0 128 128" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heatRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFCC00" />
+                    <stop offset="50%" stop-color="#FF9500" />
+                    <stop offset="100%" stop-color="#FF3B30" />
+                  </linearGradient>
+                </defs>
+                <circle class="heat-ring-track" cx="64" cy="64" r="54" />
+                <circle class="heat-ring-fill" id="heat-ring-fill" cx="64" cy="64" r="54" />
+              </svg>
+              <div class="heat-ring-center">
+                <div class="heat-ring-temp">
+                  <span id="hero-temp-num">280</span><span class="heat-ring-unit">°C</span>
+                </div>
+                <div class="heat-ring-timer" id="hero-timer-chip">04:30</div>
+              </div>
+            </div>
+            <div class="heat-ring-label" id="heat-progress-title">正在急速预热</div>
+            <div class="heat-ring-pct" id="heat-progress-pct">0%</div>
+          </div>
+
+          <!-- Precision-locked 560:1753 Ploom AURA HD Rig (slides right during heating) -->
           <div class="hd-aura-rig" id="hd-aura-rig">
             <!-- Rising thermal heat waves (visible during preheat/heating) -->
             <div class="heat-waves" aria-hidden="true">
@@ -113,17 +135,6 @@
 
           <!-- Soft studio contact floor shadow -->
           <div class="hd-floor-shadow" aria-hidden="true"></div>
-        </div>
-
-        <!-- Live heating progress bar (visible during preheat/heating) -->
-        <div class="heat-progress-wrap is-hidden" id="heat-progress-wrap">
-          <div class="heat-progress-meta">
-            <span id="heat-progress-title">正在预热</span>
-            <span id="heat-progress-pct">0%</span>
-          </div>
-          <div class="apple-progress-track">
-            <div class="apple-progress-fill" id="heat-progress-fill"></div>
-          </div>
         </div>
 
         <!-- Integrated Apple Battery Bar inside Hero Card -->
