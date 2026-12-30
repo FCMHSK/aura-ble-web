@@ -498,12 +498,33 @@
             <span class="bt-ring r3"></span>
           </div>
           <svg class="ob-aura-svg" viewBox="0 0 180 240" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="obAuraBodyGrad" x1="84" y1="44" x2="128" y2="210" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--shell-light)" />
+                <stop offset="50%" stop-color="var(--shell-mid)" />
+                <stop offset="100%" stop-color="var(--shell-dark)" />
+              </linearGradient>
+              <linearGradient id="obAuraFrontGrad" x1="52" y1="54" x2="84" y2="208" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--front-light)" />
+                <stop offset="35%" stop-color="var(--front-highlight)" />
+                <stop offset="100%" stop-color="var(--shell-dark)" />
+              </linearGradient>
+              <linearGradient id="obAuraCrownGrad" x1="54" y1="28" x2="124" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--front-highlight)" />
+                <stop offset="60%" stop-color="var(--shell-light)" />
+                <stop offset="100%" stop-color="var(--shell-dark)" />
+              </linearGradient>
+              <linearGradient id="obAuraSliderTop" x1="85" y1="28" x2="110" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--front-highlight)" />
+                <stop offset="100%" stop-color="var(--shell-mid)" />
+              </linearGradient>
+            </defs>
             <!-- Slim Ploom AURA 3/4 silhouette for Onboarding Step 1 -->
-            <path d="M84 52 C89 45, 108 38, 121 36 C125 40, 126 46, 126 55 L121 190 C120 204, 106 213, 88 213 C84 213, 82 212, 80 210 L84 52 Z" fill="url(#auraBodyGrad)" />
-            <path d="M54 53 C57 57, 69 59, 84 58 L83 205 C83 210, 80 213, 75 212 C64 210, 57 202, 56 190 L52 59 C52 56, 53 54, 54 53 Z" fill="url(#auraFrontGrad)" />
+            <path d="M84 52 C89 45, 108 38, 121 36 C125 40, 126 46, 126 55 L121 190 C120 204, 106 213, 88 213 C84 213, 82 212, 80 210 L84 52 Z" fill="url(#obAuraBodyGrad)" />
+            <path d="M54 53 C57 57, 69 59, 84 58 L83 205 C83 210, 80 213, 75 212 C64 210, 57 202, 56 190 L52 59 C52 56, 53 54, 54 53 Z" fill="url(#obAuraFrontGrad)" />
             <path d="M84 57 C83.5 110, 83 160, 83 205" stroke="rgba(0,0,0,0.3)" stroke-width="1.2" />
-            <path d="M54 52 C55 41, 69 29, 92 27 C110 25, 123 31, 124 38 C124 42, 118 45, 108 49 C95 54, 87 58, 82 58 C69 59, 56 57, 54 52 Z" fill="url(#auraCrownGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="0.9" />
-            <ellipse cx="97" cy="34" rx="12" ry="5" transform="rotate(-8 97 34)" fill="url(#auraSliderTop)" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
+            <path d="M54 52 C55 41, 69 29, 92 27 C110 25, 123 31, 124 38 C124 42, 118 45, 108 49 C95 54, 87 58, 82 58 C69 59, 56 57, 54 52 Z" fill="url(#obAuraCrownGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="0.9" />
+            <ellipse cx="97" cy="34" rx="12" ry="5" transform="rotate(-8 97 34)" fill="url(#obAuraSliderTop)" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
             <rect class="ob-blue-led" x="62" y="74" width="3.6" height="32" rx="1.8" fill="#007AFF" />
           </svg>
         </div>
