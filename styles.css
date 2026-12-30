@@ -591,19 +591,19 @@ button {
   50% { transform: scale(1.14); opacity: 1; }
 }
 
-/* HD Photorealistic Tobacco Stick Slot aligned precisely over chamber (61.2%, 13.9%) */
+/* HD Photorealistic Tobacco Stick Slot — exact real-world 7.2mm diameter & ~22mm exposed height */
 .hd-stick-slot {
   position: absolute;
   z-index: 4;
-  left: 61.2%;
-  bottom: 85.2%;
-  width: 24%;
-  height: 36%;
+  left: 61.5%;
+  bottom: 85.3%;
+  width: 15.8%;
+  height: 19.5%;
   transform: translateX(-50%);
   overflow: hidden;
   pointer-events: none;
-  border-bottom-left-radius: 50% 10%;
-  border-bottom-right-radius: 50% 10%;
+  border-bottom-left-radius: 50% 12%;
+  border-bottom-right-radius: 50% 12%;
 }
 
 .hd-stick-img {
@@ -612,12 +612,12 @@ button {
   display: block;
   transform: translateY(-108%);
   opacity: 0;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.16));
   transition: transform 0.62s var(--ease-bounce), opacity 0.22s ease-out;
 }
 
 .device-stage[data-stick="inserted"] .hd-stick-img {
-  transform: translateY(10%);
+  transform: translateY(2%);
   opacity: 1;
 }
 
