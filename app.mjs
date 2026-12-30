@@ -288,9 +288,15 @@ function startHeatingSimulation() {
 
     $('hero-temp-num').textContent = String(currentTemp);
     $('hero-timer-chip').textContent = formatTimer(totalSession - uiState.heatElapsedSec);
-    $('heat-progress-title').textContent = isPreheating ? '正在急速预热' : '正在恒温加热 · 可开始抽吸';
-    $('heat-progress-pct').textContent = `${pct}%`;
-    $('heat-progress-fill').style.width = `${pct}%`;
+    $('heat-progress-title').textContent = isPreheating ? '正在急速预热' : '恒温加热 · 可抽吸';
+    $('heat-progress-pct').textContent = isPreheating ? `预热 ${pct}%` : `剩余 ${pct}%`;
+
+    const ringCirc = 2 * Math.PI * 54; // ~339.29
+    const ringEl = $('heat-ring-fill');
+    if (ringEl) {
+      ringEl.style.strokeDasharray = `${ringCirc}`;
+      ringEl.style.strokeDashoffset = `${ringCirc * (1 - pct / 100)}`;
+    }
 
     if (uiState.isDemo && uiState.demoSim.phase === 'heating') {
       $('hero-phase-label').textContent = isPreheating ? '预热中' : '加热中 · 可抽吸';
@@ -413,8 +419,6 @@ function renderAll() {
   $('hero-phase-label').textContent = phaseTextMap[snap.phase] || '合盖待机';
 
   const isHeating = snap.phase === 'preheat' || snap.phase === 'heating';
-  $('hero-temp-readout').classList.toggle('is-hidden', !isHeating);
-  $('heat-progress-wrap').classList.toggle('is-hidden', !isHeating);
   if (isHeating && !uiState.heatTimer) {
     startHeatingSimulation();
   } else if (!isHeating) {
@@ -464,6 +468,8 @@ function renderAll() {
       ? { name: '自定义曲线', subtitle: `${uiState.customTemp}°C · ${uiState.customDuration}秒` }
       : findModeById(snap.activeModeId);
   $('mode-active-desc').textContent = `当前生效：${activeProfile.name}（${activeProfile.subtitle}）`;
+  const modeChip = $('hero-mode-chip');
+  if (modeChip) modeChip.textContent = `${activeProfile.name}模式`;
 
   document.querySelectorAll('.mode-tile').forEach((tile) => {
     const selected = tile.dataset.modeId === snap.activeModeId;
