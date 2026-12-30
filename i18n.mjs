@@ -189,6 +189,40 @@ export const I18N = {
     errWriteMode: '写入加热模式失败',
     errWriteCustom: '写入自定义曲线失败',
     errConnect: '连接蓝牙失败，请确认使用 Bluefy 或 Chrome。',
+
+    // Legal disclaimer
+    disclaimerRow: '关于与免责声明',
+    disclaimerTitle: '免责声明与法律说明',
+    disclaimerDone: '完成',
+    disclaimerAck: '我已知晓',
+    footerNotice: '非官方个人学习项目，与 JT / Ploom 无任何关联 · 本工具按「现状」提供，风险自负。',
+    footerLink: '查看完整免责声明',
+    disclaimerItems: [
+      {
+        title: '1. 非官方与无关联声明',
+        text: '本项目为非官方、非商业的个人学习与技术交流项目，与 Japan Tobacco Inc. (JT / JTI) 或 Ploom 没有任何关联、合作、授权或背书关系。',
+      },
+      {
+        title: '2. 商标归属说明',
+        text: '“Ploom”、“Ploom AURA”及相关名称、标识与外观设计均归其各自权利人所有。本页面提及上述名称仅用于说明设备兼容性（指示性合理使用）。',
+      },
+      {
+        title: '3. 无担保与风险自负',
+        text: '本软件按“现状（AS IS）”提供，不附带任何明示或暗示的担保。连接设备或写入自定义加热曲线可能影响设备行为或导致原厂保修失效，使用者需自行承担全部风险。',
+      },
+      {
+        title: '4. 隐私与纯本地运行',
+        text: '本网站为纯静态页面，无后端服务器、无账号体系、无数据上报。所有蓝牙通信均在浏览器与您的本地设备之间直接完成，使用记录仅保存于浏览器 localStorage。',
+      },
+      {
+        title: '5. 年龄与合规提示',
+        text: '本项目不销售、不推广任何烟草制品，亦不鼓励吸烟行为。相关功能仅面向符合当地法律法规的法定成年人，且仅限用于操作本人合法拥有的设备。',
+      },
+      {
+        title: '6. 协议参考与权利人联系',
+        text: '协议结构参考自开源项目 ploom-rs（MIT / Apache-2.0）与 myploom-lite。如权利人认为任何内容存在侵权风险，请通过 GitHub Issues 联系，作者将第一时间修改或移除。',
+      },
+    ],
   },
 
   en: {
@@ -373,6 +407,40 @@ export const I18N = {
     errWriteMode: 'Failed to write heating mode',
     errWriteCustom: 'Failed to write custom curve',
     errConnect: 'Bluetooth connection failed. Please use Bluefy or Chrome.',
+
+    // Legal disclaimer
+    disclaimerRow: 'About & Disclaimer',
+    disclaimerTitle: 'Disclaimer & Legal Notice',
+    disclaimerDone: 'Done',
+    disclaimerAck: 'I Understand',
+    footerNotice: 'Unofficial personal study project. Not affiliated with JT / Ploom. Provided "AS IS" at your own risk.',
+    footerLink: 'Read Full Disclaimer',
+    disclaimerItems: [
+      {
+        title: '1. Non-Affiliation Notice',
+        text: 'This is an unofficial, non-commercial personal study project. It is not affiliated with, endorsed by, sponsored by, or connected with Japan Tobacco Inc. (JT / JTI) or Ploom.',
+      },
+      {
+        title: '2. Trademarks',
+        text: '"Ploom", "Ploom AURA", and related names, logos, and product designs belong to their respective owners. They are referenced solely for nominative compatibility identification.',
+      },
+      {
+        title: '3. No Warranty & Assumption of Risk',
+        text: 'This software is provided "AS IS" without warranty of any kind. Connecting hardware or writing custom heating profiles may affect device behavior or void manufacturer warranties. Use at your own risk.',
+      },
+      {
+        title: '4. Local-Only Privacy',
+        text: 'This is a pure static web app with no backend server, accounts, analytics, or telemetry. Bluetooth communication occurs locally in your browser; usage history stays in localStorage.',
+      },
+      {
+        title: '5. Age & Compliance',
+        text: 'This project does not sell, advertise, or promote tobacco products. It is intended solely for legal-age adults complying with local laws and operating devices they legally own.',
+      },
+      {
+        title: '6. Attributions & Takedown',
+        text: 'Protocol structures reference open-source projects ploom-rs (MIT / Apache-2.0) and myploom-lite. Rights holders may contact via GitHub Issues for prompt review or removal of any disputed content.',
+      },
+    ],
   },
 
   ja: {
@@ -557,5 +625,39 @@ export const I18N = {
     errWriteMode: '加熱モードの書き込みに失敗しました',
     errWriteCustom: 'カスタムカーブの書き込みに失敗しました',
     errConnect: 'Bluetooth接続に失敗しました。Bluefy または Chrome をご利用ください。',
+
+    // Legal disclaimer
+    disclaimerRow: '免責事項・法的表記',
+    disclaimerTitle: '免責事項・法的表記',
+    disclaimerDone: '完了',
+    disclaimerAck: '理解しました',
+    footerNotice: '非公式の個人学習プロジェクトであり、JT / Ploom とは無関係です。無保証・自己責任でご利用ください。',
+    footerLink: '免責事項の全文を見る',
+    disclaimerItems: [
+      {
+        title: '1. 非公式・無関係に関する声明',
+        text: '本プロジェクトは非公式・非商用の個人学習および技術交流目的であり、Japan Tobacco Inc.（JT / JTI）または Ploom とは一切関係・提携・承認・後援関係にありません。',
+      },
+      {
+        title: '2. 商標について',
+        text: '「Ploom」「Ploom AURA」および関連する名称・ロゴ・デザインは各権利者に帰属します。本ページでは互換性の説明目的でのみ記載しています。',
+      },
+      {
+        title: '3. 無保証・自己責任',
+        text: '本ソフトウェアは「現状有姿（AS IS）」で提供され、いかなる保証も行いません。機器への接続やカスタム加熱設定の書き込みにより、動作不良やメーカー保証対象外となる可能性があります。すべて自己責任でご利用ください。',
+      },
+      {
+        title: '4. プライバシーとローカル動作',
+        text: '本サイトは静的Webページであり、バックエンドサーバー・アカウント・データ送信は一切ありません。通信はブラウザと端末間で直接行われ、履歴は localStorage にのみ保存されます。',
+      },
+      {
+        title: '5. 年齢および法令遵守',
+        text: '本プロジェクトはたばこ製品の販売・宣伝・喫煙の推奨を行いません。地域の法令を遵守する成人かつ正当に所有する機器でのみご利用ください。',
+      },
+      {
+        title: '6. 参考資料と削除対応',
+        text: 'プロトコル構造はオープンソースの ploom-rs（MIT / Apache-2.0）および myploom-lite を参考にしています。権利者様で削除等をご希望の場合は GitHub Issues よりご連絡ください。',
+      },
+    ],
   },
 };
